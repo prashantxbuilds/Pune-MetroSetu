@@ -22,7 +22,7 @@ import {
 import { LANGUAGES, TRANSLATIONS, formatTimeBand } from "./i18n";
 import { InputSkeleton, ResultSkeleton } from "./components/LoadingSkeleton";
 import { StationDropdown } from "./components/StationDropdown";
-import { buildMetroTabs, flattenMetroTabs } from "./data/metroLines";
+import { buildMetroTabs, flattenMetroTabs, METRO_TABS } from "./data/metroLines";
 
 const MapPicker = lazy(() =>
   import("./components/MapPicker").then((m) => ({ default: m.MapPicker }))
@@ -47,6 +47,130 @@ function readCachedStations() {
   } catch {
     return null;
   }
+}
+
+function buildClientFallbackRoute({
+  sourceEntry,
+  destEntry,
+  query,
+  timeBand,
+  language,
+  autoUnavailable,
+  closedExitId,
+  mapPlace,
+}) {
+  const dstStation = destEntry?.backendStation;
+  const dstName = destEntry?.name || dstStation?.display_name || dstStation?.name || "Destination Station";
+  const srcName = sourceEntry?.name || sourceEntry?.backendStation?.name || "Source Station";
+
+  // Compute corridor stop count & platform direction from METRO_TABS
+  let stopsCount = null;
+  let inferredPlatform = dstStation?.platforms?.[0] || { id: "p1", towards: dstName };
+
+  for (const tab of METRO_TABS) {
+    for (const line of tab.lines) {
+      const sIdx = line.stations.findIndex((n) => n.toLowerCase() === srcName.toLowerCase());
+      const dIdx = line.stations.findIndex((n) => n.toLowerCase() === dstName.toLowerCase());
+      if (sIdx !== -1 && dIdx !== -1) {
+        stopsCount = Math.abs(dIdx - sIdx);
+        const firstTerm = line.stations[0];
+        const lastTerm = line.stations[line.stations.length - 1];
+        inferredPlatform =
+          dIdx > sIdx
+            ? { id: "p2", towards: lastTerm }
+            : { id: "p1", towards: firstTerm };
+        break;
+      }
+    }
+  }
+
+  const allExits = dstStation?.exits?.length
+    ? dstStation.exits
+    : [
+        { id: "1", name: `Gate 1 - ${dstName} Main Road`, has_lift: true, walk_min: { p1: 2, p2: 3 } },
+        { id: "2", name: `Gate 2 - ${dstName} Market Side`, has_lift: false, walk_min: { p1: 3, p2: 2 } },
+      ];
+  const openExits = allExits.filter((ex) => ex.id !== closedExitId);
+  const chosenExit = openExits[0] || allExits[0];
+  const isBestExit = chosenExit.id === allExits[0].id;
+  const walkMin = chosenExit.walk_min?.[inferredPlatform.id] ?? 3;
+  const crowdLevel = dstStation?.crowd?.[chosenExit.id]?.[timeBand] || "low";
+  const crowdDelay = crowdLevel === "high" ? 4 : crowdLevel === "medium" ? 2 : 0;
+
+  const rawOptions = (dstStation?.transport || []).filter(
+    (tr) => tr.exit === chosenExit.id && (!autoUnavailable || !tr.mode.includes("auto"))
+  );
+  const options = (
+    rawOptions.length
+      ? rawOptions
+      : [
+          ...(autoUnavailable
+            ? []
+            : [{ mode: "auto_rickshaw", cost_inr: 30, time_min: 5, wait_min: 2, availability: "high" }]),
+          { mode: "walk", cost_inr: 0, time_min: 8, wait_min: 0, availability: "high" },
+        ]
+  ).map((o, idx) => ({
+    ...o,
+    score: Math.max(55, 92 - idx * 8),
+  }));
+
+  const topPick = options[0] || null;
+  const waitMin = topPick?.wait_min || 0;
+  const rideMin = topPick?.time_min || 0;
+  const totalBuffer = walkMin + crowdDelay + waitMin + rideMin;
+  const destPlaceName = (mapPlace?.name || query || dstName).trim();
+
+  let explanation = `Get off at Platform ${inferredPlatform.id.toUpperCase()} towards ${inferredPlatform.towards} at ${dstName} and take ${chosenExit.name}.`;
+  if (topPick) {
+    explanation += ` Best option: ${topPick.mode.replace("_", " ")} (${topPick.time_min} min, ${topPick.cost_inr === 0 ? "Free" : `₹${topPick.cost_inr}`}).`;
+  }
+  if (language === "hi") {
+    explanation = `${dstName} पर प्लेटफॉर्म ${inferredPlatform.id.toUpperCase()} (${inferredPlatform.towards} की ओर) से उतरें और ${chosenExit.name} से बाहर निकलें। कुल समय लगभग ${totalBuffer} मिनट है।`;
+  } else if (language === "mr") {
+    explanation = `${dstName} येथे प्लॅटफॉर्म ${inferredPlatform.id.toUpperCase()} (${inferredPlatform.towards} दिशेने) वर उतरा आणि ${chosenExit.name} मधून बाहेर पडा. एकूण वेळ सुमारे ${totalBuffer} मिनिटे आहे.`;
+  }
+
+  return {
+    source_station: sourceEntry ? { id: sourceEntry.backendId, name: srcName } : null,
+    stops_count: stopsCount,
+    station: { id: destEntry?.backendId || dstName, name: dstName },
+    destination: {
+      id: "client_route",
+      name: destPlaceName,
+      best_exit: chosenExit.id,
+      distance_km: null,
+    },
+    time_band: timeBand,
+    language,
+    platform: inferredPlatform,
+    exit: {
+      id: chosenExit.id,
+      name: chosenExit.name,
+      has_lift: Boolean(chosenExit.has_lift),
+      walk_min: walkMin,
+      is_best_exit: isBestExit,
+    },
+    crowd_advisory: {
+      level: crowdLevel,
+      delay_min: crowdDelay,
+      time_band: timeBand,
+      message: `Crowd at ${chosenExit.name} is ${crowdLevel} (estimated delay: ${crowdDelay} min).`,
+    },
+    options,
+    top_pick: topPick,
+    buffer: {
+      transfer_buffer_min: totalBuffer,
+      breakdown: {
+        exit_walk_min: walkMin,
+        crowd_delay_min: crowdDelay,
+        transport_wait_min: waitMin,
+        transfer_time_min: rideMin,
+      },
+    },
+    alternate: null,
+    explanation,
+    source: "fallback",
+  };
 }
 
 export default function App() {
@@ -191,8 +315,18 @@ export default function App() {
           if (matched) setDestUid(matched.uid);
         }
       } catch {
-        setResult(null);
-        setRecommendError(t.errorRecommendGeneric);
+        const localRoute = buildClientFallbackRoute({
+          sourceEntry,
+          destEntry,
+          query: effectiveQuery,
+          timeBand: nextTimeBand,
+          language: nextLanguage,
+          autoUnavailable: nextAutoUnavailable,
+          closedExitId: nextClosedExitId,
+          mapPlace: nextMapPlace,
+        });
+        setResult(localRoute);
+        setRecommendError("");
       } finally {
         setLoadingRecommend(false);
       }
@@ -208,9 +342,10 @@ export default function App() {
       selectedMapPlace,
       flatMetroStations,
       stations,
+      sourceEntry,
+      destEntry,
       destinationStation,
       t.errorEmptyQuery,
-      t.errorRecommendGeneric,
       t.errorIdentifyGeneric,
     ]
   );

@@ -134,12 +134,24 @@ def _is_auto_mode(mode: str) -> bool:
     return mode == "auto_rickshaw" or "auto" in mode.lower()
 
 
+STATION_ALIASES = {
+    "shivaji nagar": "shivajinagar",
+    "district court, pune": "civil court",
+    "district court pune": "civil court",
+}
+
+
 def _find_station(stations: list[dict], station_ref: str | None) -> dict | None:
     if not station_ref:
         return None
     ref_norm = _normalize(station_ref)
+    alias_norm = STATION_ALIASES.get(ref_norm, ref_norm)
     for st in stations:
-        if _normalize(st.get("id", "")) == ref_norm or _normalize(st.get("name", "")) == ref_norm:
+        if (
+            _normalize(st.get("id", "")) == ref_norm
+            or _normalize(st.get("name", "")) in (ref_norm, alias_norm)
+            or _normalize(st.get("display_name", "")) in (ref_norm, alias_norm)
+        ):
             return st
     return None
 
