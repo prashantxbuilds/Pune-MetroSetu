@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
   ArrowRight,
@@ -21,12 +21,33 @@ import {
 } from "./api";
 import { LANGUAGES, TRANSLATIONS, formatTimeBand } from "./i18n";
 import { InputSkeleton, ResultSkeleton } from "./components/LoadingSkeleton";
-import { MapPicker } from "./components/MapPicker";
-import { MetroMap } from "./components/MetroMap";
-import { ResultCards } from "./components/ResultCards";
 import { StationDropdown } from "./components/StationDropdown";
-import { VoiceAssistant } from "./components/VoiceAssistant";
 import { buildMetroTabs, flattenMetroTabs } from "./data/metroLines";
+
+const MapPicker = lazy(() =>
+  import("./components/MapPicker").then((m) => ({ default: m.MapPicker }))
+);
+const MetroMap = lazy(() =>
+  import("./components/MetroMap").then((m) => ({ default: m.MetroMap }))
+);
+const ResultCards = lazy(() =>
+  import("./components/ResultCards").then((m) => ({ default: m.ResultCards }))
+);
+const VoiceAssistant = lazy(() =>
+  import("./components/VoiceAssistant").then((m) => ({ default: m.VoiceAssistant }))
+);
+
+const STATIONS_CACHE_KEY = "pune_metrosetu_stations_v1";
+const DEFAULT_TIME_BANDS = ["morning_peak", "midday", "evening_peak", "night"];
+
+function readCachedStations() {
+  try {
+    const raw = localStorage.getItem(STATIONS_CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function App() {
   const [language, setLanguage] = useState("en");
@@ -35,13 +56,14 @@ export default function App() {
   // Start on the Landing page first; inner pages open via tabs or CTAs
   const [activePage, setActivePage] = useState("landing");
 
-  const [stationsData, setStationsData] = useState(null);
-  const [stationsLoading, setStationsLoading] = useState(true);
+  const [stationsData, setStationsData] = useState(() => readCachedStations());
   const [stationsError, setStationsError] = useState("");
 
   const [sourceUid, setSourceUid] = useState("purple:shivaji-nagar");
   const [destUid, setDestUid] = useState("purple:district-court-pune");
-  const [timeBand, setTimeBand] = useState("");
+  const [timeBand, setTimeBand] = useState(
+    () => readCachedStations()?.time_bands?.[0] || DEFAULT_TIME_BANDS[0]
+  );
   const [query, setQuery] = useState("");
   const [selectedMapPlace, setSelectedMapPlace] = useState(null);
 
@@ -59,17 +81,19 @@ export default function App() {
   const lastSubmittedQueryRef = useRef("");
 
   const loadStations = useCallback(async () => {
-    setStationsLoading(true);
     setStationsError("");
     try {
       const data = await fetchStations();
       setStationsData(data);
-      const defaultBand = data.time_bands?.[0] || "";
+      try {
+        localStorage.setItem(STATIONS_CACHE_KEY, JSON.stringify(data));
+      } catch {
+        // Ignore storage quota errors
+      }
+      const defaultBand = data.time_bands?.[0] || DEFAULT_TIME_BANDS[0];
       setTimeBand((prev) => prev || defaultBand);
     } catch {
       setStationsError("load_failed");
-    } finally {
-      setStationsLoading(false);
     }
   }, []);
 
@@ -78,7 +102,9 @@ export default function App() {
   }, [loadStations]);
 
   const stations = stationsData?.stations || [];
-  const timeBands = stationsData?.time_bands || [];
+  const timeBands = stationsData?.time_bands?.length
+    ? stationsData.time_bands
+    : DEFAULT_TIME_BANDS;
 
   const metroTabs = useMemo(
     () => buildMetroTabs(stations),
@@ -491,25 +517,23 @@ export default function App() {
 
       {/* Main Content Container (Consistent outer margin & bottom clearance for floating button) */}
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 sm:pt-8 sm:pb-24">
-        {stationsLoading ? (
-          <div className="max-w-xl mx-auto">
-            <InputSkeleton />
-          </div>
-        ) : stationsError ? (
-          <div className="max-w-xl mx-auto bg-rose-50 border border-rose-200 rounded-2xl p-5 space-y-4">
-            <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+        {stationsError && !stationsData && (activePage === "planner" || activePage === "assistant") && (
+          <div className="mb-6 bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
               <p className="text-sm font-medium text-rose-900">{t.errorStationsLoad}</p>
             </div>
             <button
               type="button"
               onClick={loadStations}
-              className="min-h-[44px] px-5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer"
+              className="min-h-[40px] px-4 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 cursor-pointer shrink-0"
             >
               {t.retry}
             </button>
           </div>
-        ) : activePage === "landing" ? (
+        )}
+
+        {activePage === "landing" ? (
           /* ================= LANDING PAGE ================= */
           <div className="space-y-8">
             {/* Hero Section */}
@@ -517,12 +541,10 @@ export default function App() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-7 space-y-4 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-teal-200">
-                    {stationsData?.line && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-800 border border-teal-700 text-teal-100">
-                        <span className="w-2 h-2 rounded-full bg-orange-400" />
-                        {stationsData.line}
-                      </span>
-                    )}
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-800 border border-teal-700 text-teal-100">
+                      <span className="w-2 h-2 rounded-full bg-orange-400" />
+                      {stationsData?.line || "Pune Metro (Lines 1, 2 & 3)"}
+                    </span>
                     <span>{t.subtitle}</span>
                   </div>
 
@@ -937,13 +959,15 @@ export default function App() {
 
               {/* Right Column: OpenStreetMap */}
               <div className="lg:col-span-7 min-w-0">
-                <MapPicker
-                  sourceStation={sourceStation}
-                  destinationStation={destinationStation}
-                  selectedPlace={selectedMapPlace}
-                  onSelectPlace={handleMapSelectPlace}
-                  t={t}
-                />
+                <Suspense fallback={<InputSkeleton />}>
+                  <MapPicker
+                    sourceStation={sourceStation}
+                    destinationStation={destinationStation}
+                    selectedPlace={selectedMapPlace}
+                    onSelectPlace={handleMapSelectPlace}
+                    t={t}
+                  />
+                </Suspense>
               </div>
             </div>
 
@@ -961,7 +985,9 @@ export default function App() {
             {loadingRecommend ? (
               <ResultSkeleton />
             ) : result ? (
-              <ResultCards result={result} t={t} language={language} />
+              <Suspense fallback={<ResultSkeleton />}>
+                <ResultCards result={result} t={t} language={language} />
+              </Suspense>
             ) : (
               !recommendError && (
                 <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-6 text-center space-y-2">
@@ -977,21 +1003,25 @@ export default function App() {
           </div>
         ) : activePage === "assistant" ? (
           /* ================= VOICE ASSISTANT PAGE ================= */
-          <VoiceAssistant
-            language={language}
-            t={t}
-            stations={stations}
-            sourceStationId={sourceStationId}
-            destinationStation={destinationStation}
-            timeBand={timeBand}
-            autoUnavailable={autoUnavailable}
-            closedExitId={closedExitId}
-            activeRoute={result}
-            onOpenRouteInPlanner={handleOpenRouteFromAssistant}
-          />
+          <Suspense fallback={<InputSkeleton />}>
+            <VoiceAssistant
+              language={language}
+              t={t}
+              stations={stations}
+              sourceStationId={sourceStationId}
+              destinationStation={destinationStation}
+              timeBand={timeBand}
+              autoUnavailable={autoUnavailable}
+              closedExitId={closedExitId}
+              activeRoute={result}
+              onOpenRouteInPlanner={handleOpenRouteFromAssistant}
+            />
+          </Suspense>
         ) : (
           /* ================= PUNE METRO MAP PAGE ================= */
-          <MetroMap t={t} />
+          <Suspense fallback={<InputSkeleton />}>
+            <MetroMap t={t} />
+          </Suspense>
         )}
       </main>
 
