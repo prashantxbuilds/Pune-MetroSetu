@@ -1,0 +1,5602 @@
+{
+  "line": "Pune Metro (Lines 1, 2 & 3)",
+  "data_note": "Simulated sample data for demonstration. Not real transit information.",
+  "time_bands": [
+    "morning_peak",
+    "midday",
+    "evening_peak",
+    "night"
+  ],
+  "stations": [
+    {
+      "id": "st1",
+      "name": "Shivajinagar",
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "PCMC"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - AIR / Shivajinagar Bus Stand",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 4
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Police Chowky / COEP Road",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 5,
+            "p2": 3
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Market / Wakdewadi Side",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 6,
+            "p2": 6
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "d1",
+          "name": "College of Engineering",
+          "aliases": [
+            "COEP",
+            "college",
+            "engineering college",
+            "कॉलेज",
+            "इंजिनिअरिंग कॉलेज"
+          ],
+          "best_exit": "2",
+          "distance_km": 1.2
+        },
+        {
+          "id": "d2",
+          "name": "City Hospital",
+          "aliases": [
+            "hospital",
+            "अस्पताल",
+            "रुग्णालय",
+            "दवाखाना"
+          ],
+          "best_exit": "1",
+          "distance_km": 2.0
+        },
+        {
+          "id": "d3",
+          "name": "Shivaji Market",
+          "aliases": [
+            "market",
+            "bazaar",
+            "मार्केट",
+            "बाजार",
+            "मंडई"
+          ],
+          "best_exit": "3",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 40,
+          "time_min": 6,
+          "wait_min": 3,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 14,
+          "wait_min": 8,
+          "availability": "medium"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 22,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 15,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 25,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 9,
+          "wait_min": 10,
+          "availability": "low"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "high",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "medium",
+          "evening_peak": "high",
+          "night": "low"
+        }
+      },
+      "disruptions": {
+        "auto_unavailable": false,
+        "closed_exits": []
+      },
+      "lines": [
+        "line1"
+      ],
+      "display_name": "Shivaji Nagar"
+    },
+    {
+      "id": "st2",
+      "name": "Civil Court",
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "PCMC"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - District & Sessions Court",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Nyaymurti Ranade Path",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - River / Foot-Over-Bridge",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 5,
+            "p2": 4
+          }
+        },
+        {
+          "id": "4",
+          "name": "Gate 4 - Kasba / Mutha Bank Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 5,
+            "p2": 5
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "d1",
+          "name": "District Court",
+          "aliases": [
+            "court",
+            "kacheri",
+            "कोर्ट",
+            "न्यायालय",
+            "कचेरी"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.4
+        },
+        {
+          "id": "d2",
+          "name": "Central Library",
+          "aliases": [
+            "library",
+            "ग्रंथालय",
+            "वाचनालय",
+            "लायब्ररी"
+          ],
+          "best_exit": "3",
+          "distance_km": 1.0
+        },
+        {
+          "id": "d3",
+          "name": "Collector Office",
+          "aliases": [
+            "collector",
+            "office",
+            "कलेक्टर",
+            "कार्यालय",
+            "जिल्हाधिकारी कार्यालय"
+          ],
+          "best_exit": "2",
+          "distance_km": 1.6
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 20,
+          "time_min": 3,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 6,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "auto_rickshaw",
+          "cost_inr": 35,
+          "time_min": 6,
+          "wait_min": 5,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 12,
+          "wait_min": 10,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 18,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 25,
+          "time_min": 4,
+          "wait_min": 6,
+          "availability": "low"
+        },
+        {
+          "exit": "3",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 10,
+          "wait_min": 12,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 13,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "4",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "4",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "high",
+          "midday": "medium",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "4": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      },
+      "disruptions": {
+        "auto_unavailable": false,
+        "closed_exits": []
+      },
+      "lines": [
+        "line1",
+        "line2"
+      ],
+      "display_name": "District Court, Pune"
+    },
+    {
+      "id": "st3",
+      "name": "Swargate",
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "PCMC"
+        },
+        {
+          "id": "p2",
+          "towards": "Terminal (end of line)"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Swargate Bus Station (North)",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - MSRTC & PMPML Terminal (South)",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 2,
+            "p2": 4
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Swargate Market Side (East)",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 3
+          }
+        },
+        {
+          "id": "4",
+          "name": "Gate 4 - Swargate Parking Side (West)",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 5,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "d1",
+          "name": "ST Bus Terminal",
+          "aliases": [
+            "bus stand",
+            "bus terminal",
+            "ST",
+            "बस स्थानक",
+            "बस स्टँड",
+            "बस अड्डा"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.3
+        },
+        {
+          "id": "d2",
+          "name": "Sinhagad Road Office Park",
+          "aliases": [
+            "office park",
+            "sinhagad road",
+            "office",
+            "ऑफिस",
+            "सिंहगड रोड"
+          ],
+          "best_exit": "2",
+          "distance_km": 3.5
+        },
+        {
+          "id": "d3",
+          "name": "Market Yard",
+          "aliases": [
+            "market yard",
+            "wholesale",
+            "मार्केट यार्ड",
+            "बाजार"
+          ],
+          "best_exit": "2",
+          "distance_km": 2.2
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 4,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "feeder_bus",
+          "cost_inr": 10,
+          "time_min": 10,
+          "wait_min": 6,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "auto_rickshaw",
+          "cost_inr": 60,
+          "time_min": 11,
+          "wait_min": 5,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 20,
+          "wait_min": 12,
+          "availability": "medium"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "high",
+          "midday": "medium",
+          "evening_peak": "high",
+          "night": "medium"
+        },
+        "2": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "4": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      },
+      "disruptions": {
+        "auto_unavailable": false,
+        "closed_exits": []
+      },
+      "lines": [
+        "line1"
+      ],
+      "display_name": "Swargate"
+    },
+    {
+      "id": "st4",
+      "name": "Pcmc",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - PCMC Bhavan",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Pimpri Central Mall",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Old Mumbai-Pune Hwy East",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 4
+          }
+        },
+        {
+          "id": "4",
+          "name": "Gate 4 - Finolex Chowk Side",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 5,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st4_d1",
+          "name": "PCMC Bhavan",
+          "aliases": [
+            "pcmc bhavan",
+            "pcmc"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st4_d2",
+          "name": "Pimpri Central Mall",
+          "aliases": [
+            "pimpri central mall"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "4",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "4",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "4": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st5",
+      "name": "Sant Tukaram Nagar",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Vallabhnagar Bus Stand",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - YCM Hospital",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st5_d1",
+          "name": "Vallabhnagar Bus Stand",
+          "aliases": [
+            "vallabhnagar bus stand",
+            "sant tukaram nagar"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st5_d2",
+          "name": "YCM Hospital",
+          "aliases": [
+            "ycm hospital"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st6",
+      "name": "Nashik Phata",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Nashik Phata Chowk",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Bhosari MIDC Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st6_d1",
+          "name": "Nashik Phata Chowk",
+          "aliases": [
+            "nashik phata chowk",
+            "nashik phata"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st6_d2",
+          "name": "Bhosari MIDC Road",
+          "aliases": [
+            "bhosari midc road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st7",
+      "name": "Kasarwadi",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Kasarwadi Railway Station",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Old Mumbai-Pune Hwy",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st7_d1",
+          "name": "Kasarwadi Railway Station",
+          "aliases": [
+            "kasarwadi railway station",
+            "kasarwadi"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st7_d2",
+          "name": "Old Mumbai-Pune Hwy",
+          "aliases": [
+            "old mumbai-pune hwy"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st9",
+      "name": "Dapodi",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Dapodi Railway Station",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - CME Gate",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st9_d1",
+          "name": "Dapodi Railway Station",
+          "aliases": [
+            "dapodi railway station",
+            "dapodi"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st9_d2",
+          "name": "CME Gate",
+          "aliases": [
+            "cme gate"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st10",
+      "name": "Bopodi",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Bopodi Chowk",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Aundh Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Old Mumbai-Pune Hwy",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 4
+          }
+        },
+        {
+          "id": "4",
+          "name": "Gate 4 - Foot-Over-Bridge Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 3
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st10_d1",
+          "name": "Bopodi Chowk",
+          "aliases": [
+            "bopodi chowk",
+            "bopodi"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st10_d2",
+          "name": "Aundh Road",
+          "aliases": [
+            "aundh road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "4": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st11",
+      "name": "Khadki",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Khadki Bazaar",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Khadki Railway Station",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st11_d1",
+          "name": "Khadki Bazaar",
+          "aliases": [
+            "khadki bazaar",
+            "khadki"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st11_d2",
+          "name": "Khadki Railway Station",
+          "aliases": [
+            "khadki railway station"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st13",
+      "name": "Kasba Peth",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Kasba Ganpati",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Lal Mahal",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st13_d1",
+          "name": "Kasba Ganpati",
+          "aliases": [
+            "kasba ganpati",
+            "kasba peth"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st13_d2",
+          "name": "Lal Mahal",
+          "aliases": [
+            "lal mahal"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st14",
+      "name": "Mahatma Phule Mandai",
+      "lines": [
+        "line1"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Pcmc"
+        },
+        {
+          "id": "p2",
+          "towards": "Swargate"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Mahatma Phule Mandai",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Tulshibaug",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st14_d1",
+          "name": "Mahatma Phule Mandai",
+          "aliases": [
+            "mahatma phule mandai",
+            "mahatma phule mandai"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st14_d2",
+          "name": "Tulshibaug",
+          "aliases": [
+            "tulshibaug"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st15",
+      "name": "Vanaz",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Paud Road Depot",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Kothrud Bus Stand",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Anand Nagar Link Road",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st15_d1",
+          "name": "Paud Road Depot",
+          "aliases": [
+            "paud road depot",
+            "vanaz"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st15_d2",
+          "name": "Kothrud Bus Stand",
+          "aliases": [
+            "kothrud bus stand"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st16",
+      "name": "Anand Nagar",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Anand Nagar Chowk",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - MIT College Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st16_d1",
+          "name": "Anand Nagar Chowk",
+          "aliases": [
+            "anand nagar chowk",
+            "anand nagar"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st16_d2",
+          "name": "MIT College Road",
+          "aliases": [
+            "mit college road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st17",
+      "name": "Paud Phata",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Paud Phata Chowk",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Karve Statue",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st17_d1",
+          "name": "Paud Phata Chowk",
+          "aliases": [
+            "paud phata chowk",
+            "paud phata"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st17_d2",
+          "name": "Karve Statue",
+          "aliases": [
+            "karve statue"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st18",
+      "name": "S.N.D.T. College",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - SNDT University Campus",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Law College Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st18_d1",
+          "name": "SNDT University Campus",
+          "aliases": [
+            "sndt university campus",
+            "s.n.d.t. college"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st18_d2",
+          "name": "Law College Road",
+          "aliases": [
+            "law college road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st19",
+      "name": "Garware College",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Garware College Gate",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Karve Road North",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Prabhat Road Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 3
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st19_d1",
+          "name": "Garware College Gate",
+          "aliases": [
+            "garware college gate",
+            "garware college"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st19_d2",
+          "name": "Karve Road",
+          "aliases": [
+            "karve road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st20",
+      "name": "Deccan Gymkhana",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - FC Road / Pulachi Wadi",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - JM Road North",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - JM Road South",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st20_d1",
+          "name": "FC Road",
+          "aliases": [
+            "fc road",
+            "deccan gymkhana"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st20_d2",
+          "name": "JM Road",
+          "aliases": [
+            "jm road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st21",
+      "name": "Chhatrapati Sambhaji Udyan",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Sambhaji Park",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - JM Road East",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Balgandharva / JM Road West",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st21_d1",
+          "name": "Sambhaji Park",
+          "aliases": [
+            "sambhaji park",
+            "chhatrapati sambhaji udyan"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st21_d2",
+          "name": "Balgandharva Rangmandir",
+          "aliases": [
+            "balgandharva rangmandir"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st22",
+      "name": "Pmc",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - PMC Main Building",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - River Side FOB",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Shaniwar Wada Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st22_d1",
+          "name": "PMC Main Building",
+          "aliases": [
+            "pmc main building",
+            "pmc"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st22_d2",
+          "name": "Shaniwar Wada",
+          "aliases": [
+            "shaniwar wada"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st23",
+      "name": "R.T.O., Pune",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - RTO Pune",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Malakka Spice Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st23_d1",
+          "name": "RTO Pune",
+          "aliases": [
+            "rto pune",
+            "r.t.o., pune"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st23_d2",
+          "name": "Malakka Spice Road",
+          "aliases": [
+            "malakka spice road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st24",
+      "name": "Pune Railway Station",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Pune Junction Portico",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Sassoon Hospital Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - MSRTC Bus Stand Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st24_d1",
+          "name": "Pune Junction Gate",
+          "aliases": [
+            "pune junction gate",
+            "pune railway station"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st24_d2",
+          "name": "Sassoon Hospital",
+          "aliases": [
+            "sassoon hospital"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st25",
+      "name": "Ruby Hall Clinic",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Ruby Hall Hospital",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Sohrab Hall",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st25_d1",
+          "name": "Ruby Hall Hospital",
+          "aliases": [
+            "ruby hall hospital",
+            "ruby hall clinic"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st25_d2",
+          "name": "Sohrab Hall",
+          "aliases": [
+            "sohrab hall"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st26",
+      "name": "Bund Garden",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Bund Garden Park",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Koregaon Park North",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Yerawada Bridge Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st26_d1",
+          "name": "Bund Garden Park",
+          "aliases": [
+            "bund garden park",
+            "bund garden"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st26_d2",
+          "name": "Koregaon Park North",
+          "aliases": [
+            "koregaon park north"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st27",
+      "name": "Yerawada",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Yerawada Chowk",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Gunjan Theatre",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st27_d1",
+          "name": "Yerawada Chowk",
+          "aliases": [
+            "yerawada chowk",
+            "yerawada"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st27_d2",
+          "name": "Gunjan Theatre",
+          "aliases": [
+            "gunjan theatre"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st28",
+      "name": "Kalyani Nagar",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Gold Adlabs Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Jogger Park Side",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Foot-Over-Bridge Side",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st28_d1",
+          "name": "Kalyani Nagar Gold Adlabs",
+          "aliases": [
+            "kalyani nagar gold adlabs",
+            "kalyani nagar"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st28_d2",
+          "name": "Jogger Park",
+          "aliases": [
+            "jogger park"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st29",
+      "name": "Ramwadi",
+      "lines": [
+        "line2"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Vanaz"
+        },
+        {
+          "id": "p2",
+          "towards": "Ramwadi"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Wadgaon Sheri",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Viman Nagar Corner",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Ahmednagar Highway",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 3
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st29_d1",
+          "name": "Wadgaon Sheri",
+          "aliases": [
+            "wadgaon sheri",
+            "ramwadi"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st29_d2",
+          "name": "Viman Nagar Corner",
+          "aliases": [
+            "viman nagar corner"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st30",
+      "name": "Maan",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Maan Gaon",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Megapolis Circle",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st30_d1",
+          "name": "Maan Gaon",
+          "aliases": [
+            "maan gaon",
+            "maan"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st30_d2",
+          "name": "Megapolis Circle",
+          "aliases": [
+            "megapolis circle"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st31",
+      "name": "Maan - MIDC Circle Phase II",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Hinjewadi MIDC Phase 2",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Quadron Business Park",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st31_d1",
+          "name": "Hinjewadi MIDC Phase 2",
+          "aliases": [
+            "hinjewadi midc phase 2",
+            "maan - midc circle phase ii"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st31_d2",
+          "name": "Quadron Business Park",
+          "aliases": [
+            "quadron business park"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st32",
+      "name": "Maan Bus Depot",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Maan PMPML Depot",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Phase 2 IT Park",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st32_d1",
+          "name": "Maan PMPML Depot",
+          "aliases": [
+            "maan pmpml depot",
+            "maan bus depot"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st32_d2",
+          "name": "Phase 2 IT Park",
+          "aliases": [
+            "phase 2 it park"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st33",
+      "name": "Hinjawadi Phase-II Circle-II",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Infosys Phase 2",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Dohler India",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st33_d1",
+          "name": "Infosys Phase 2",
+          "aliases": [
+            "infosys phase 2",
+            "hinjawadi phase-ii circle-ii"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st33_d2",
+          "name": "Dohler India",
+          "aliases": [
+            "dohler india"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st34",
+      "name": "Hinjawadi Phase-II Circle-I",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Wipro Phase 2",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Tech Mahindra",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st34_d1",
+          "name": "Wipro Phase 2",
+          "aliases": [
+            "wipro phase 2",
+            "hinjawadi phase-ii circle-i"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st34_d2",
+          "name": "Tech Mahindra",
+          "aliases": [
+            "tech mahindra"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st35",
+      "name": "Padmabhushan Chowk",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Padmabhushan Chowk",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Blue Ridge Township",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st35_d1",
+          "name": "Padmabhushan Chowk",
+          "aliases": [
+            "padmabhushan chowk",
+            "padmabhushan chowk"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st35_d2",
+          "name": "Blue Ridge Township",
+          "aliases": [
+            "blue ridge township"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st36",
+      "name": "Shree Shiv Chhatrapati Shivaji Maharaj Chowk Hinjawadi",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Shivaji Chowk Hinjewadi",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Mezza 9",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st36_d1",
+          "name": "Shivaji Chowk Hinjewadi",
+          "aliases": [
+            "shivaji chowk hinjewadi",
+            "shree shiv chhatrapati shivaji maharaj chowk hinjawadi"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st36_d2",
+          "name": "Mezza 9",
+          "aliases": [
+            "mezza 9"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st37",
+      "name": "Hinjawadi Phase 1",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Hinjawadi Phase 1 IT Park",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Xion Mall Side",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Wakad Bypass Road",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st37_d1",
+          "name": "Hinjewadi Phase 1 IT Park",
+          "aliases": [
+            "hinjewadi phase 1 it park",
+            "hinjawadi phase 1"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st37_d2",
+          "name": "Xion Mall",
+          "aliases": [
+            "xion mall"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st38",
+      "name": "Wakad Chowk",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Wakad Flyover",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Phoenix Mall of the Millennium",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Hinjawadi Road East",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 3
+          }
+        },
+        {
+          "id": "4",
+          "name": "Gate 4 - Dange Chowk Side",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 5,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st38_d1",
+          "name": "Wakad Flyover",
+          "aliases": [
+            "wakad flyover",
+            "wakad chowk"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st38_d2",
+          "name": "Phoenix Mall of the Millennium",
+          "aliases": [
+            "phoenix mall of the millennium"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "4",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "4",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "4": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st39",
+      "name": "Shree Shiv Chhatrapati Sports Complex Mahalunge",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Balewadi Stadium",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Mahalunge Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st39_d1",
+          "name": "Balewadi Stadium",
+          "aliases": [
+            "balewadi stadium",
+            "shree shiv chhatrapati sports complex mahalunge"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st39_d2",
+          "name": "Mahalunge Road",
+          "aliases": [
+            "mahalunge road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st40",
+      "name": "Mitcon Balewadi",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - MITCON Institute",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - NICMAR Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st40_d1",
+          "name": "MITCON Institute",
+          "aliases": [
+            "mitcon institute",
+            "mitcon balewadi"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st40_d2",
+          "name": "NICMAR Road",
+          "aliases": [
+            "nicmar road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st41",
+      "name": "R K Laxman Museum Balewadi",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - R K Laxman Museum",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Balewadi Phata Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st41_d1",
+          "name": "R K Laxman Museum",
+          "aliases": [
+            "r k laxman museum",
+            "r k laxman museum balewadi"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st41_d2",
+          "name": "Balewadi Phata Road",
+          "aliases": [
+            "balewadi phata road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st42",
+      "name": "Balewadi Highstreet",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Balewadi High Street",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Cummins Campus",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Baner Link Road",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 3
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st42_d1",
+          "name": "Balewadi High Street",
+          "aliases": [
+            "balewadi high street",
+            "balewadi highstreet"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st42_d2",
+          "name": "Cummins Campus",
+          "aliases": [
+            "cummins campus"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st43",
+      "name": "Balewadi Phata",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Balewadi Phata",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Jupiter Hospital Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st43_d1",
+          "name": "Balewadi Phata",
+          "aliases": [
+            "balewadi phata",
+            "balewadi phata"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st43_d2",
+          "name": "Jupiter Hospital Road",
+          "aliases": [
+            "jupiter hospital road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st44",
+      "name": "Aundh",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Aundh ITI Road",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Parihar Chowk",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st44_d1",
+          "name": "Aundh ITI Road",
+          "aliases": [
+            "aundh iti road",
+            "aundh"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st44_d2",
+          "name": "Parihar Chowk",
+          "aliases": [
+            "parihar chowk"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st45",
+      "name": "SakalNagar",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Sakal Nagar",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Baner Road",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st45_d1",
+          "name": "Sakal Nagar",
+          "aliases": [
+            "sakal nagar",
+            "sakalnagar"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st45_d2",
+          "name": "Baner Road",
+          "aliases": [
+            "baner road"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st46",
+      "name": "Savitribai Phule Pune University",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - Pune University Main Gate",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - University Circle",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Ganeshkhind Road",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 4,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st46_d1",
+          "name": "Pune University Main Gate",
+          "aliases": [
+            "pune university main gate",
+            "savitribai phule pune university"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st46_d2",
+          "name": "University Circle",
+          "aliases": [
+            "university circle"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st47",
+      "name": "Agriculture College",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - College of Agriculture",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Sinchan Nagar",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 2
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st47_d1",
+          "name": "College of Agriculture",
+          "aliases": [
+            "college of agriculture",
+            "agriculture college"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st47_d2",
+          "name": "Sinchan Nagar",
+          "aliases": [
+            "sinchan nagar"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    },
+    {
+      "id": "st48",
+      "name": "District Court Pune Line 3",
+      "lines": [
+        "line3"
+      ],
+      "platforms": [
+        {
+          "id": "p1",
+          "towards": "Maan"
+        },
+        {
+          "id": "p2",
+          "towards": "District Court Pune Line 3"
+        }
+      ],
+      "exits": [
+        {
+          "id": "1",
+          "name": "Gate 1 - District Court Pune",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 2,
+            "p2": 3
+          }
+        },
+        {
+          "id": "2",
+          "name": "Gate 2 - Civil Court Interchange",
+          "has_lift": true,
+          "walk_min": {
+            "p1": 3,
+            "p2": 2
+          }
+        },
+        {
+          "id": "3",
+          "name": "Gate 3 - Kamgar Putala Side",
+          "has_lift": false,
+          "walk_min": {
+            "p1": 4,
+            "p2": 4
+          }
+        }
+      ],
+      "destinations": [
+        {
+          "id": "st48_d1",
+          "name": "District Court Pune",
+          "aliases": [
+            "district court pune",
+            "district court pune line 3"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.5
+        },
+        {
+          "id": "st48_d2",
+          "name": "Civil Court Interchange",
+          "aliases": [
+            "civil court interchange"
+          ],
+          "best_exit": "2",
+          "distance_km": 0.8
+        }
+      ],
+      "transport": [
+        {
+          "exit": "1",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 4,
+          "wait_min": 2,
+          "availability": "high"
+        },
+        {
+          "exit": "1",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 7,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "2",
+          "mode": "feeder_bus",
+          "cost_inr": 15,
+          "time_min": 6,
+          "wait_min": 4,
+          "availability": "medium"
+        },
+        {
+          "exit": "2",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 10,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 8,
+          "wait_min": 0,
+          "availability": "high"
+        }
+      ],
+      "crowd": {
+        "1": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "high",
+          "night": "low"
+        },
+        "2": {
+          "morning_peak": "low",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        },
+        "3": {
+          "morning_peak": "medium",
+          "midday": "low",
+          "evening_peak": "medium",
+          "night": "low"
+        }
+      }
+    }
+  ]
+}
