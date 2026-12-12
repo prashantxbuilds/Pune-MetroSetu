@@ -1,22 +1,93 @@
-# MetroSetu – Smart Last-Mile Commute & Crowd Copilot
+# 🚇 Pune MetroSetu
 
-MetroSetu helps metro commuters pick the right boarding/alighting platform, best exit gate, crowd buffer, and last-mile transport option—with OpenStreetMap place picking, disruption simulations, and a multilingual Voice Commute Assistant (`EN` / `हिंदी` / `मराठी`).
+**Smart Pune Metro Route Planner, Live GPS Navigation & Multilingual Voice Commute Assistant**
 
-> **Note:** Transit data in `backend/data/transit.json` is simulated sample data for demonstration.
+Pune MetroSetu helps commuters across **Pune Metro (Line 1 Purple, Line 2 Aqua & Line 3 Pink)** pick the right boarding/alighting platform, numbered exit gate (`Gate 1`–`Gate 4`), live crowd delay, last-mile auto/bus/walk options, and turn-by-turn GPS navigation—with an interactive OpenStreetMap view, full network schematic map, WhatsApp ticket booking shortcut, and a multilingual Voice Assistant (`EN` / `हिंदी` / `मराठी`).
 
-## Architecture
+---
 
-- **Backend (`backend/`):** Python + Django + `django-cors-headers` + `google-genai` (stateless JSON backend, no database or auth). All stations, exits, destinations, transport options, and crowd bands are read directly from `backend/data/transit.json`.
-- **Frontend (`frontend/`):** React (Vite) + Tailwind CSS + Leaflet (OpenStreetMap + Nominatim) + Web Speech API Voice Assistant.
+## ✨ Key Features
 
-## API Endpoints
+| Feature | Description |
+| :--- | :--- |
+| 🗺️ **Route Planner & Line-Grouped Picker** | Searchable `From` / `To` station dropdowns grouped into **Line 1 & 2 (Purple & Aqua)** and **Line 3 (Pink)** with platform directions (`P1` / `P2`) and optional destination place matching. |
+| 📍 **Interactive Pune Map** | Pins both `From` and `To` metro stations with estimated metro travel time & distance, plus Google-Maps-style place search and click-to-pin via OpenStreetMap. |
+| 🧭 **Live GPS Navigation Mode** | Press **Start** on any planned route for live blue-dot GPS tracking, Screen Wake Lock, Turf.js route snapping (grey passed vs. teal remaining path), follow-me zoom, off-route rerouting, and `en-IN` voice guidance. |
+| 🚪 **Numbered Exit Gates & Disruptions** | Recommends the exact Pune Metro gate number (`Gate 1`–`Gate 4`) with lift availability, and lets you test `No Auto Available` or `Exit Closed` reroutes. |
+| 🎙️ **Multilingual Voice Assistant** | Ask questions by voice or text in **English**, **हिंदी**, or **मराठी** about any of the 46 stations, exits, lifts, live IST crowd levels, or your active planned route. |
+| 🗺️ **Pune Metro Network Map** | Interactive schematic map covering all 3 lines and interchanges with line filters and tap-to-inspect platform directions. |
+| 💬 **Direct WhatsApp Ticket Booking** | One-tap floating WhatsApp button that opens the official Pune Metro ticket booking chat (`+91 9420101990`). |
 
-- `GET /api/stations` — Returns line metadata, time bands, and stations/exits/destinations from `backend/data/transit.json`.
-- `POST /api/recommend` — Computes platform, exit, crowd advisory, ranked last-mile options, transfer buffer breakdown, alternate route (on disruptions), and Gemini explanation (with 5s timeout + template fallback).
-- `POST /api/resolve-place` — Resolves nearby/keyword places using `transit.json` aliases + Gemini structured JSON for OpenStreetMap pinning.
-- `POST /api/assistant` — Multilingual commute doubt resolver (`en` / `hi` / `mr`) grounded strictly in `transit.json` with 5s timeout + rule fallback.
+---
 
-## Local Setup
+## 🚆 Supported Pune Metro Network (46 Stations)
+
+| Line | Corridor | Stations | Interchange Hub |
+| :--- | :--- | :---: | :--- |
+| 🟣 **Line 1 (Purple Line)** | `Pcmc` ↔ `Swargate` | 12 | `District Court, Pune` |
+| 🔵 **Line 2 (Aqua Line)** | `Vanaz` ↔ `Ramwadi` | 15 | `District Court, Pune` |
+| 🌸 **Line 3 (Pink Line)** | `Maan` ↔ `District Court Pune Line 3` | 19 | `District Court Pune Line 3` |
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, Vite 6, Tailwind CSS 4, Leaflet (OpenStreetMap + Nominatim), Turf.js (`@turf/nearest-point-on-line`, `@turf/helpers`), Lucide React, Web Speech API |
+| **Backend** | Python, Django, `django-cors-headers`, `google-genai` (optional; falls back cleanly to deterministic rule engine) |
+| **Data** | Stateless JSON catalog ([`backend/data/transit.json`](backend/data/transit.json)) — no database or login required |
+
+---
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `GET` | `/api/stations` | Returns metro lines, time bands, and all 46 stations with platforms, numbered gates, landmarks, transport, and crowd bands. |
+| `POST` | `/api/recommend` | Computes exact stop count, platform direction, best exit gate, crowd delay, ranked last-mile options, total transfer time, disruption reroutes, and summary. |
+| `POST` | `/api/resolve-place` | Resolves keyword or nearby-place queries into selectable OpenStreetMap suggestions. |
+| `POST` | `/api/assistant` | Multilingual (`en` / `hi` / `mr`) voice & chat Q&A grounded in station data, live IST time, and active planned routes. |
+
+---
+
+## 📁 Project Structure
+
+```text
+MetroSetu/
+├── backend/
+│   ├── commute/
+│   │   ├── assistant.py       # Multilingual Q&A & place resolution
+│   │   ├── data_loader.py     # Reads transit.json
+│   │   ├── gemini_client.py   # Optional Gemini integration with 5s timeout
+│   │   ├── recommender.py     # Corridor stop count, platform, gate & mode ranking
+│   │   ├── tests.py           # Django API & recommender unit tests (15 tests)
+│   │   └── views.py           # REST JSON endpoints
+│   ├── data/transit.json      # Pune Metro 46-station transit dataset
+│   └── manage.py
+├── frontend/
+│   ├── public/logo.jpg        # Pune MetroSetu logo & favicon
+│   └── src/
+│       ├── components/
+│       │   ├── MapPicker.jsx            # OpenStreetMap + Start/End live navigation
+│       │   ├── MetroMap.jsx             # Interactive 3-line Pune Metro schematic map
+│       │   ├── NavigationBanner.jsx     # Live top turn/distance banner
+│       │   ├── NavigationBottomBar.jsx  # Live ETA/distance & End bar
+│       │   ├── ResultCards.jsx          # Platform, Gate, Rides, Time & Voice Summary
+│       │   ├── StationDropdown.jsx      # Searchable 2-tab line-grouped station picker
+│       │   └── VoiceAssistant.jsx       # Multilingual mic + text assistant
+│       ├── data/metroLines.js           # METRO_TABS & ALL_STATIONS single source of truth
+│       ├── hooks/
+│       │   ├── useLiveLocation.js       # GPS watchPosition + Screen Wake Lock
+│       │   └── useNavigation.js         # Turf.js route snapping, steps & voice alerts
+│       ├── i18n.js                      # EN / हिंदी / मराठी translations
+│       └── App.jsx
+└── render.yaml
+```
+
+---
+
+## 🚀 Local Setup
 
 ### 1. Backend (Django)
 
@@ -30,12 +101,12 @@ python -m venv .venv
 
 pip install -r requirements.txt
 cp .env.example .env
-# Edit .env and add your GEMINI_API_KEY (optional; falls back cleanly without it)
+# Optional: add GEMINI_API_KEY in .env (works cleanly without it)
 
 python manage.py runserver 127.0.0.1:8000
 ```
 
-Run backend tests:
+Run backend unit tests:
 ```bash
 python manage.py test commute -v 2
 ```
@@ -48,14 +119,13 @@ npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/`.
+Open **`http://127.0.0.1:5173/`** in your browser.
 
-## Hosting on GitHub
+---
 
-1. **Frontend (GitHub Pages):**
-   - Workflow: `.github/workflows/deploy-pages.yml` automatically runs backend Django tests, enables GitHub Pages, builds the Vite frontend, and deploys to `https://prashantxbuilds.github.io/MetroSetu/`.
-   - If Pages was not previously toggled on, the workflow uses `actions/configure-pages@v5` (`enablement: true`), or you can confirm **Settings → Pages → Source: GitHub Actions**.
-2. **Backend (Render / Railway / Python host):**
-   - A `render.yaml` Blueprint and `backend/Procfile` (`gunicorn`) are included for 1-click deployment of the Django API.
-   - Set `GEMINI_API_KEY` on your backend host, then either set the GitHub repository variable `VITE_API_BASE_URL` (under **Settings → Secrets and variables → Actions → Variables**) or paste your live backend URL directly in the frontend connection prompt / `?api=https://your-backend-url`.
-3. **Note on Secrets:** `backend/.env` is excluded via `.gitignore` and never committed.
+## ☁️ Deployment
+
+| Target | Configuration |
+| :--- | :--- |
+| **Frontend (GitHub Pages)** | Automated via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) (runs backend tests, builds Vite bundle, and deploys). Set `VITE_API_BASE_URL` in repository variables to point to your live backend. |
+| **Backend (Render / Python Host)** | Configured via [`render.yaml`](render.yaml) and [`backend/Procfile`](backend/Procfile) (`gunicorn`). Add `GEMINI_API_KEY` as an environment variable on your host if desired. |
