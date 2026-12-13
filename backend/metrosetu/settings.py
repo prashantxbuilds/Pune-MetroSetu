@@ -18,9 +18,14 @@ SECRET_KEY = os.environ.get(
     "metrosetu-dev-secret-key-not-for-production",
 )
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
+DEBUG = os.environ.get("DJANGO_DEBUG", "false").lower() == "true"
 
-ALLOWED_HOSTS = ["*"]
+_raw_hosts = os.environ.get("DJANGO_ALLOWED_HOSTS", "").strip()
+ALLOWED_HOSTS = (
+    [h.strip() for h in _raw_hosts.split(",") if h.strip()]
+    if _raw_hosts
+    else ["127.0.0.1", "localhost", ".onrender.com", ".vercel.app"]
+)
 
 INSTALLED_APPS = [
     "corsheaders",
@@ -29,6 +34,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
+    "commute.security.SecurityHeadersMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.common.CommonMiddleware",
 ]
@@ -47,7 +53,21 @@ TIME_ZONE = "Asia/Kolkata"
 USE_I18N = False
 USE_TZ = True
 
-CORS_ALLOW_ALL_ORIGINS = True
+_raw_cors = os.environ.get("CORS_ALLOWED_ORIGINS", "").strip()
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+    *[o.strip() for o in _raw_cors.split(",") if o.strip()],
+]
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://[a-zA-Z0-9-]+\.vercel\.app$",
+    r"^https://prashantxbuilds\.github\.io$",
+]
+
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+RATE_LIMIT_ENABLED = os.environ.get("RATE_LIMIT_ENABLED", "true").lower() == "true"
 
 TRANSIT_DATA_PATH = BASE_DIR / "data" / "transit.json"
 

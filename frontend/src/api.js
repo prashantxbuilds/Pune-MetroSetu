@@ -7,32 +7,8 @@ const DEFAULT_API_BASE =
     ? ""
     : "http://127.0.0.1:8000";
 
-const STORAGE_KEY = "metrosetu_api_base_url";
-
 export function getApiBaseUrl() {
-  if (typeof window !== "undefined") {
-    const paramUrl = new URLSearchParams(window.location.search).get("api");
-    if (paramUrl) {
-      const cleaned = paramUrl.trim().replace(/\/$/, "");
-      if (cleaned) {
-        window.localStorage.setItem(STORAGE_KEY, cleaned);
-        return cleaned;
-      }
-    }
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved) return saved.trim().replace(/\/$/, "");
-  }
   return DEFAULT_API_BASE;
-}
-
-export function setApiBaseUrl(url) {
-  if (typeof window === "undefined") return;
-  const cleaned = (url || "").trim().replace(/\/$/, "");
-  if (cleaned) {
-    window.localStorage.setItem(STORAGE_KEY, cleaned);
-  } else {
-    window.localStorage.removeItem(STORAGE_KEY);
-  }
 }
 
 const OSM_CACHE = new Map();
