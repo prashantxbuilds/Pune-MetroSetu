@@ -176,6 +176,15 @@ export function MapPicker({
       if (!prev || !prev.points || prev.points.length < 2) return prev;
       const dst = prev.points[prev.points.length - 1];
       const distKm = haversineKm(currLoc.lat, currLoc.lng, dst[0], dst[1]);
+      if (prev.hasDestPlace) {
+        const lmMin = Math.max(2, Math.round((distKm / 18) * 60 + 1));
+        return {
+          ...prev,
+          lastMilePoints: [[currLoc.lat, currLoc.lng], dst],
+          lastMileKm: distKm.toFixed(1),
+          lastMileMin: lmMin,
+        };
+      }
       const estMinutes = Math.max(2, Math.round((distKm / 30) * 60 + 1));
       return {
         ...prev,
@@ -186,8 +195,19 @@ export function MapPicker({
     });
   }, []);
 
+  const navRouteData =
+    routeMetrics?.hasDestPlace && routeMetrics?.lastMilePoints?.length >= 2
+      ? {
+          from: routeMetrics.toStationName,
+          to: routeMetrics.to,
+          points: routeMetrics.lastMilePoints,
+          distanceKm: routeMetrics.lastMileKm,
+          minutes: routeMetrics.lastMileMin,
+        }
+      : routeMetrics;
+
   const nav = useNavigation({
-    routeData: routeMetrics,
+    routeData: navRouteData,
     location,
     isActive: navMode,
     onArrive: handleEndNavigation,
@@ -378,8 +398,16 @@ export function MapPicker({
         const totalMin = metroMin + (lastMileMin || 0);
         setRouteMetrics({
           from: srcName,
+          toStationName: dstName,
           to: hasDestPlace ? selectedPlace.name : dstName,
           points: routePoints,
+          hasDestPlace,
+          lastMilePoints: hasDestPlace
+            ? [
+                [dstGeo.lat, dstGeo.lng],
+                [selectedPlace.lat, selectedPlace.lng],
+              ]
+            : null,
           distanceKm: totalKm,
           minutes: totalMin,
           lastMileKm,
