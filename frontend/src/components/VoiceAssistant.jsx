@@ -10,6 +10,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { askCommuteAssistant } from "../api";
+import { isTtsSupported, speakWithBestVoice, stopSpeech } from "../utils/speech";
 
 const SPEECH_LOCALES = {
   en: "en-IN",
@@ -47,37 +48,27 @@ export function VoiceAssistant({
       : null;
 
   const speechSupported = Boolean(SpeechRecognitionCtor);
-  const ttsSupported =
-    typeof window !== "undefined" && "speechSynthesis" in window;
+  const ttsSupported = isTtsSupported();
 
   const speakText = (text) => {
-    if (!ttsSupported || !text) return;
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = SPEECH_LOCALES[language] || "en-IN";
-      utterance.rate = 1.0;
-      utterance.onstart = () => setSpeaking(true);
-      utterance.onend = () => setSpeaking(false);
-      utterance.onerror = () => setSpeaking(false);
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      setSpeaking(false);
-    }
+    speakWithBestVoice(text, language, {
+      onStart: () => setSpeaking(true),
+      onEnd: () => setSpeaking(false),
+      onError: () => setSpeaking(false),
+    });
   };
 
   const stopSpeaking = () => {
-    if (!ttsSupported) return;
-    window.speechSynthesis.cancel();
+    stopSpeech();
     setSpeaking(false);
   };
 
   useEffect(() => {
     return () => {
       recognitionRef.current?.abort?.();
-      if (ttsSupported) window.speechSynthesis.cancel();
+      stopSpeech();
     };
-  }, [ttsSupported]);
+  }, []);
 
   const sendDoubt = async (rawText) => {
     const clean = rawText.trim();

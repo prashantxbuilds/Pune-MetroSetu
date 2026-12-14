@@ -15,12 +15,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { formatModeName } from "../i18n";
-
-const SPEECH_LOCALES = {
-  en: "en-IN",
-  hi: "hi-IN",
-  mr: "mr-IN",
-};
+import { isTtsSupported, speakWithBestVoice, stopSpeech } from "../utils/speech";
 
 const CROWD_STYLES = {
   low: {
@@ -55,13 +50,9 @@ export function ResultCards({ result, t, language = "en" }) {
 
   useEffect(() => {
     setSpeaking(false);
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopSpeech();
     return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopSpeech();
     };
   }, [result]);
 
@@ -82,28 +73,20 @@ export function ResultCards({ result, t, language = "en" }) {
     explanation,
   } = result;
 
-  const ttsSupported =
-    typeof window !== "undefined" && "speechSynthesis" in window;
+  const ttsSupported = isTtsSupported();
 
   const handleToggleSpeak = () => {
     if (!ttsSupported || !explanation) return;
     if (speaking) {
-      window.speechSynthesis.cancel();
+      stopSpeech();
       setSpeaking(false);
       return;
     }
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(explanation);
-      utterance.lang = SPEECH_LOCALES[language] || "en-IN";
-      utterance.rate = 1.0;
-      utterance.onstart = () => setSpeaking(true);
-      utterance.onend = () => setSpeaking(false);
-      utterance.onerror = () => setSpeaking(false);
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      setSpeaking(false);
-    }
+    speakWithBestVoice(explanation, language, {
+      onStart: () => setSpeaking(true),
+      onEnd: () => setSpeaking(false),
+      onError: () => setSpeaking(false),
+    });
   };
 
   const crowdStyle = CROWD_STYLES[crowdAdvisory?.level] || CROWD_STYLES.low;
