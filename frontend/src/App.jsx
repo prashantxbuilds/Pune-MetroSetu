@@ -11,6 +11,7 @@ import {
   Search,
   ShieldAlert,
   Sparkles,
+  X,
   Zap,
 } from "lucide-react";
 import {
@@ -282,8 +283,11 @@ export default function App() {
     } = {}) => {
       const targetDestObj =
         stations.find((s) => s.id === nextDestStation) || destinationStation;
+      const targetDestName =
+        destEntry?.name || targetDestObj?.display_name || targetDestObj?.name || "";
+      const userTypedQuery = nextQuery.trim();
       const effectiveQuery =
-        nextQuery.trim() ||
+        userTypedQuery ||
         targetDestObj?.destinations?.[0]?.name ||
         targetDestObj?.name ||
         "";
@@ -296,6 +300,21 @@ export default function App() {
       setRecommendError("");
       lastSubmittedQueryRef.current = effectiveQuery;
 
+      let resolvedMapPlace = nextMapPlace;
+      if (userTypedQuery && (!resolvedMapPlace || resolvedMapPlace.lat == null)) {
+        const geo =
+          (await geocodeOsmPlace(`${userTypedQuery} ${targetDestName} Pune`)) ||
+          (await geocodeOsmPlace(`${userTypedQuery} Pune`));
+        if (geo) {
+          resolvedMapPlace = {
+            name: userTypedQuery,
+            lat: geo.lat,
+            lng: geo.lng,
+          };
+          setSelectedMapPlace(resolvedMapPlace);
+        }
+      }
+
       try {
         const data = await fetchRecommendation({
           query: effectiveQuery,
@@ -307,7 +326,7 @@ export default function App() {
             auto_unavailable: nextAutoUnavailable,
             closed_exits: nextClosedExitId ? [nextClosedExitId] : [],
           },
-          mapPlace: nextMapPlace || { name: effectiveQuery, lat: null, lng: null },
+          mapPlace: resolvedMapPlace || { name: effectiveQuery, lat: null, lng: null },
         });
         setResult(data);
         if (data?.station?.id && data.station.id !== nextDestStation) {
@@ -448,6 +467,14 @@ export default function App() {
     setQuery(place.name);
     setPlaceSuggestions([]);
     setRecommendError("");
+  };
+
+  const handleClearDestinationPlace = () => {
+    setQuery("");
+    setSelectedMapPlace(null);
+    setPlaceSuggestions([]);
+    setRecommendError("");
+    lastSubmittedQueryRef.current = "";
   };
 
   const handleToggleAutoUnavailable = () => {
@@ -953,12 +980,26 @@ export default function App() {
                         type="text"
                         value={query}
                         onChange={(e) => {
-                          setQuery(e.target.value);
-                          if (selectedMapPlace) setSelectedMapPlace(null);
+                          const val = e.target.value;
+                          setQuery(val);
+                          if (!val.trim() || selectedMapPlace) {
+                            setSelectedMapPlace(null);
+                          }
                         }}
                         placeholder={t.queryPlaceholder}
-                        className="w-full min-h-[44px] pl-9 pr-3 rounded-xl border border-slate-200 bg-stone-50 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white"
+                        className="w-full min-h-[44px] pl-9 pr-9 rounded-xl border border-slate-200 bg-stone-50 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white"
                       />
+                      {(query || selectedMapPlace) && (
+                        <button
+                          type="button"
+                          onClick={handleClearDestinationPlace}
+                          aria-label="Clear destination place"
+                          title="Clear destination place"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 flex items-center justify-center cursor-pointer"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      )}
                     </div>
                     <button
                       type="button"

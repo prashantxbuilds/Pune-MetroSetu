@@ -326,24 +326,69 @@ export function MapPicker({
             opacity: 0.85,
           }
         ).addTo(layer);
+      }
 
-        const distKm = haversineKm(srcGeo.lat, srcGeo.lng, dstGeo.lat, dstGeo.lng);
-        // Estimated Pune Metro ride time (~30 km/h average incl. stops, min 2 min)
-        const estMinutes = Math.max(2, Math.round((distKm / 30) * 60 + 1));
+      const hasDestPlace =
+        selectedPlace?.lat != null && selectedPlace?.lng != null && Boolean(dstGeo);
+      const routePoints = [];
+      if (srcGeo && (!dstGeo || srcName !== dstName)) {
+        routePoints.push([srcGeo.lat, srcGeo.lng]);
+      }
+      if (dstGeo) {
+        routePoints.push([dstGeo.lat, dstGeo.lng]);
+      }
+
+      let metroKm = 0;
+      let metroMin = 0;
+      if (srcGeo && dstGeo && srcName !== dstName) {
+        metroKm = haversineKm(srcGeo.lat, srcGeo.lng, dstGeo.lat, dstGeo.lng);
+        metroMin = Math.max(2, Math.round((metroKm / 30) * 60 + 1));
+      }
+
+      let lastMileKm = null;
+      let lastMileMin = null;
+      if (hasDestPlace) {
+        L.polyline(
+          [
+            [dstGeo.lat, dstGeo.lng],
+            [selectedPlace.lat, selectedPlace.lng],
+          ],
+          {
+            color: "#ea580c",
+            weight: 4,
+            dashArray: "6, 6",
+            opacity: 0.9,
+          }
+        ).addTo(layer);
+        routePoints.push([selectedPlace.lat, selectedPlace.lng]);
+        points.push([selectedPlace.lat, selectedPlace.lng]);
+
+        const lmDist = haversineKm(
+          dstGeo.lat,
+          dstGeo.lng,
+          selectedPlace.lat,
+          selectedPlace.lng
+        );
+        lastMileKm = lmDist.toFixed(1);
+        lastMileMin = Math.max(2, Math.round((lmDist / 18) * 60 + 1));
+      }
+
+      if (routePoints.length >= 2) {
+        const totalKm = (metroKm + (lastMileKm ? Number(lastMileKm) : 0)).toFixed(1);
+        const totalMin = metroMin + (lastMileMin || 0);
         setRouteMetrics({
           from: srcName,
-          to: dstName,
-          points: [
-            [srcGeo.lat, srcGeo.lng],
-            [dstGeo.lat, dstGeo.lng],
-          ],
-          distanceKm: distKm.toFixed(1),
-          minutes: estMinutes,
+          to: hasDestPlace ? selectedPlace.name : dstName,
+          points: routePoints,
+          distanceKm: totalKm,
+          minutes: totalMin,
+          lastMileKm,
+          lastMileMin,
         });
       }
 
-      if (points.length === 2) {
-        map.fitBounds(points, { padding: [48, 48], maxZoom: 14, animate: true });
+      if (points.length >= 2) {
+        map.fitBounds(points, { padding: [48, 48], maxZoom: 15, animate: true });
       } else if (points.length === 1) {
         map.setView(points[0], 14, { animate: true });
       }
@@ -352,7 +397,7 @@ export function MapPicker({
     return () => {
       cancelled = true;
     };
-  }, [sourceStation, destinationStation]);
+  }, [sourceStation, destinationStation, selectedPlace]);
 
   // Update live blue dot, accuracy circle, follow-me, and passed/remaining route segments
   useEffect(() => {
@@ -535,11 +580,18 @@ export function MapPicker({
 
         {/* Normal Mode: Distance/Minutes Badge + Click Hint */}
         {!navMode && routeMetrics && (
-          <div className="pointer-events-none absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur-sm border border-teal-200 rounded-xl px-3 py-2 text-xs font-bold text-teal-950 shadow-sm flex items-center gap-2 max-w-[calc(100%-4rem)]">
-            <Clock className="w-3.5 h-3.5 text-orange-600 shrink-0" />
-            <span>
-              ~{routeMetrics.minutes} {t.minutesShort} ({routeMetrics.distanceKm} km)
-            </span>
+          <div className="pointer-events-none absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur-sm border border-teal-200 rounded-xl px-3 py-2 text-xs font-bold text-teal-950 shadow-sm flex flex-col items-end gap-0.5 max-w-[calc(100%-4rem)]">
+            <div className="flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+              <span>
+                ~{routeMetrics.minutes} {t.minutesShort} ({routeMetrics.distanceKm} km)
+              </span>
+            </div>
+            {routeMetrics.lastMileMin != null && (
+              <span className="text-[11px] font-semibold text-orange-700">
+                Station → Place: ~{routeMetrics.lastMileMin} {t.minutesShort} ({routeMetrics.lastMileKm} km)
+              </span>
+            )}
           </div>
         )}
 
