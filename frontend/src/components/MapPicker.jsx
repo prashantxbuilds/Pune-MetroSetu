@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import { AlertCircle, Clock, Crosshair, LocateFixed, MapPin, Navigation, Search } from "lucide-react";
 import { geocodeOsmPlace, reverseGeocodeOsmPlace } from "../api";
+import { formatModeName } from "../i18n";
+import { estimateLastMileMinutes, haversineKm } from "../utils/travelTime";
 import { useLiveLocation } from "../hooks/useLiveLocation";
 import { useNavigation } from "../hooks/useNavigation";
 import { NavigationBanner } from "./NavigationBanner";
@@ -72,17 +74,6 @@ function getKnownStationCoords(name) {
   return hit ? { lat: hit[0], lng: hit[1] } : null;
 }
 
-function haversineKm(lat1, lng1, lat2, lng2) {
-  const toRad = (deg) => (deg * Math.PI) / 180;
-  const R = 6371;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
 function escapeHtml(str) {
   return String(str)
     .replaceAll("&", "&amp;")
@@ -131,9 +122,16 @@ export function MapPicker({
   sourceStation,
   destinationStation,
   selectedPlace,
+  selectedMode = "auto_rickshaw",
+  onLastMileDistanceChange,
   onSelectPlace,
   t,
 }) {
+  const activeMode = selectedMode || "auto_rickshaw";
+  const activeModeRef = useRef(activeMode);
+  activeModeRef.current = activeMode;
+  const onLastMileDistanceChangeRef = useRef(onLastMileDistanceChange);
+  onLastMileDistanceChangeRef.current = onLastMileDistanceChange;
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const stationLayerRef = useRef(null);
@@ -177,10 +175,11 @@ export function MapPicker({
       const dst = prev.points[prev.points.length - 1];
       const distKm = haversineKm(currLoc.lat, currLoc.lng, dst[0], dst[1]);
       if (prev.hasDestPlace) {
-        const lmMin = Math.max(2, Math.round((distKm / 18) * 60 + 1));
+        const lmMin = estimateLastMileMinutes(activeModeRef.current, distKm);
         return {
           ...prev,
           lastMilePoints: [[currLoc.lat, currLoc.lng], dst],
+          lastMileKmNum: distKm,
           lastMileKm: distKm.toFixed(1),
           lastMileMin: lmMin,
         };
@@ -366,6 +365,7 @@ export function MapPicker({
       }
 
       let lastMileKm = null;
+      let lastMileKmNum = null;
       let lastMileMin = null;
       if (hasDestPlace) {
         L.polyline(
@@ -389,8 +389,12 @@ export function MapPicker({
           selectedPlace.lat,
           selectedPlace.lng
         );
+        lastMileKmNum = lmDist;
         lastMileKm = lmDist.toFixed(1);
-        lastMileMin = Math.max(2, Math.round((lmDist / 18) * 60 + 1));
+        lastMileMin = estimateLastMileMinutes(activeModeRef.current, lmDist);
+        onLastMileDistanceChangeRef.current?.(Number(lmDist.toFixed(2)));
+      } else {
+        onLastMileDistanceChangeRef.current?.(null);
       }
 
       if (routePoints.length >= 2) {
@@ -408,8 +412,10 @@ export function MapPicker({
                 [selectedPlace.lat, selectedPlace.lng],
               ]
             : null,
+          metroMin,
           distanceKm: totalKm,
           minutes: totalMin,
+          lastMileKmNum,
           lastMileKm,
           lastMileMin,
         });
@@ -426,6 +432,21 @@ export function MapPicker({
       cancelled = true;
     };
   }, [sourceStation, destinationStation, selectedPlace]);
+
+  // Immediately recalculate last-mile ETA when user switches transport mode (walk / bus / auto)
+  useEffect(() => {
+    setRouteMetrics((prev) => {
+      if (!prev || !prev.hasDestPlace || prev.lastMileKmNum == null) return prev;
+      const nextLmMin = estimateLastMileMinutes(activeMode, prev.lastMileKmNum);
+      const nextTotal = (prev.metroMin || 0) + nextLmMin;
+      if (prev.lastMileMin === nextLmMin && prev.minutes === nextTotal) return prev;
+      return {
+        ...prev,
+        lastMileMin: nextLmMin,
+        minutes: nextTotal,
+      };
+    });
+  }, [activeMode]);
 
   // Update live blue dot, accuracy circle, follow-me, and passed/remaining route segments
   useEffect(() => {
@@ -617,7 +638,7 @@ export function MapPicker({
             </div>
             {routeMetrics.lastMileMin != null && (
               <span className="text-[11px] font-semibold text-orange-700">
-                Station → Place: ~{routeMetrics.lastMileMin} {t.minutesShort} ({routeMetrics.lastMileKm} km)
+                Station → Place ({formatModeName(activeMode, t)}): ~{routeMetrics.lastMileMin} {t.minutesShort} ({routeMetrics.lastMileKm} km)
               </span>
             )}
           </div>

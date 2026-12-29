@@ -24,7 +24,7 @@
       "exits": [
         {
           "id": "1",
-          "name": "Gate 1 - AIR / Shivajinagar Bus Stand",
+          "name": "Gate 1 - AIR / Shivajinagar Bus Stand / Railway Station",
           "has_lift": false,
           "walk_min": {
             "p1": 3,
@@ -88,6 +88,24 @@
           ],
           "best_exit": "3",
           "distance_km": 0.8
+        },
+        {
+          "id": "d4",
+          "name": "Shivajinagar Railway Station",
+          "aliases": [
+            "railway station",
+            "shivajinagar station",
+            "SVJR",
+            "train station",
+            "local station",
+            "रेलवे स्टेशन",
+            "शिवाजीनगर रेलवे स्टेशन",
+            "रेल्वे स्थानक",
+            "रेल्वे स्टेशन",
+            "शिवाजीनगर रेल्वे स्थानक"
+          ],
+          "best_exit": "1",
+          "distance_km": 0.25
         }
       ],
       "transport": [
@@ -111,7 +129,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 22,
+          "time_min": 24,
           "wait_min": 0,
           "availability": "high"
         },
@@ -151,7 +169,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 11,
           "wait_min": 0,
           "availability": "high"
         }
@@ -289,7 +307,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 6,
+          "time_min": 7,
           "wait_min": 0,
           "availability": "high"
         },
@@ -353,7 +371,7 @@
           "exit": "4",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -507,7 +525,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -526,6 +544,38 @@
           "time_min": 20,
           "wait_min": 12,
           "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "4",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "4",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
+          "wait_min": 0,
+          "availability": "high"
         }
       ],
       "crowd": {
@@ -651,7 +701,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -667,7 +717,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -683,7 +733,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         },
@@ -699,7 +749,7 @@
           "exit": "4",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -801,7 +851,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -817,7 +867,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -907,7 +957,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -923,7 +973,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1013,7 +1063,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1029,7 +1079,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1119,7 +1169,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1135,7 +1185,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1243,7 +1293,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1259,7 +1309,39 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "4",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "4",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1361,7 +1443,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1377,7 +1459,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1467,7 +1549,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1483,7 +1565,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1573,7 +1655,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1589,7 +1671,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1688,7 +1770,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1704,7 +1786,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1720,7 +1802,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1816,7 +1898,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1832,7 +1914,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -1922,7 +2004,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -1938,7 +2020,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2028,7 +2110,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2044,7 +2126,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2143,7 +2225,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2159,7 +2241,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2175,7 +2257,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2280,7 +2362,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2296,7 +2378,23 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2382,9 +2480,10 @@
           "id": "st21_d2",
           "name": "Balgandharva Rangmandir",
           "aliases": [
-            "balgandharva rangmandir"
+            "balgandharva rangmandir",
+            "balgandharva"
           ],
-          "best_exit": "2",
+          "best_exit": "3",
           "distance_km": 0.8
         }
       ],
@@ -2401,7 +2500,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2417,7 +2516,23 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2505,7 +2620,7 @@
           "aliases": [
             "shaniwar wada"
           ],
-          "best_exit": "2",
+          "best_exit": "3",
           "distance_km": 0.8
         }
       ],
@@ -2522,7 +2637,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2538,7 +2653,23 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2634,7 +2765,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2650,7 +2781,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2749,7 +2880,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2765,7 +2896,23 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2861,7 +3008,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2877,7 +3024,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -2976,7 +3123,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -2992,7 +3139,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3008,7 +3155,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3104,7 +3251,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3120,7 +3267,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3219,7 +3366,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3235,7 +3382,23 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
+          "wait_min": 0,
+          "availability": "high"
+        },
+        {
+          "exit": "3",
+          "mode": "auto_rickshaw",
+          "cost_inr": 30,
+          "time_min": 5,
+          "wait_min": 3,
+          "availability": "medium"
+        },
+        {
+          "exit": "3",
+          "mode": "walk",
+          "cost_inr": 0,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3340,7 +3503,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3356,7 +3519,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3372,7 +3535,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3468,7 +3631,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3484,7 +3647,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3574,7 +3737,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3590,7 +3753,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3680,7 +3843,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3696,7 +3859,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3786,7 +3949,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3802,7 +3965,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3892,7 +4055,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -3908,7 +4071,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -3998,7 +4161,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4014,7 +4177,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -4104,7 +4267,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4120,7 +4283,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -4219,7 +4382,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4235,7 +4398,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4251,7 +4414,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -4365,7 +4528,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4381,7 +4544,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4397,7 +4560,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4413,7 +4576,7 @@
           "exit": "4",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -4515,7 +4678,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4531,7 +4694,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -4621,7 +4784,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4637,7 +4800,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -4727,7 +4890,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4743,7 +4906,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -4842,7 +5005,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4858,7 +5021,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4874,7 +5037,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -4970,7 +5133,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -4986,7 +5149,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -5076,7 +5239,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -5092,7 +5255,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -5182,7 +5345,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -5198,7 +5361,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -5297,7 +5460,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -5313,7 +5476,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -5329,7 +5492,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }
@@ -5425,7 +5588,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -5441,7 +5604,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         }
@@ -5540,7 +5703,7 @@
           "exit": "1",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 7,
+          "time_min": 8,
           "wait_min": 0,
           "availability": "high"
         },
@@ -5556,7 +5719,7 @@
           "exit": "2",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 10,
+          "time_min": 12,
           "wait_min": 0,
           "availability": "high"
         },
@@ -5572,7 +5735,7 @@
           "exit": "3",
           "mode": "walk",
           "cost_inr": 0,
-          "time_min": 8,
+          "time_min": 9,
           "wait_min": 0,
           "availability": "high"
         }

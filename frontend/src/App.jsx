@@ -24,6 +24,7 @@ import { LANGUAGES, TRANSLATIONS, formatTimeBand } from "./i18n";
 import { InputSkeleton, ResultSkeleton } from "./components/LoadingSkeleton";
 import { StationDropdown } from "./components/StationDropdown";
 import { buildMetroTabs, flattenMetroTabs, METRO_TABS } from "./data/metroLines";
+import { estimateLastMileMinutes } from "./utils/travelTime";
 
 const MapPicker = lazy(() =>
   import("./components/MapPicker").then((m) => ({ default: m.MapPicker }))
@@ -92,8 +93,111 @@ function buildClientFallbackRoute({
         { id: "2", name: `Gate 2 - ${dstName} Market Side`, has_lift: false, walk_min: { p1: 3, p2: 2 } },
       ];
   const openExits = allExits.filter((ex) => ex.id !== closedExitId);
-  const chosenExit = openExits[0] || allExits[0];
-  const isBestExit = chosenExit.id === allExits[0].id;
+  const qNorm = (mapPlace?.name || query || "").trim().toLowerCase();
+  const genericTokens = new Set([
+    "road", "rd", "street", "st", "chowk", "square", "circle", "park", "mall",
+    "gate", "exit", "side", "station", "stand", "stop", "depot", "terminal",
+    "hub", "bhavan", "building", "office", "center", "centre", "plaza", "tower",
+    "market", "bazaar", "nagar", "colony", "wadi", "phata", "bridge", "flyover",
+    "highway", "hwy", "link", "main", "new", "old", "north", "south", "east",
+    "west", "local", "near", "city", "bus", "auto", "metro", "pune", "fob",
+    "foot", "over", "no", "number", "to", "the", "of", "and", "at", "in", "from",
+  ]);
+  const stTokens = new Set([
+    ...genericTokens,
+    ...(`${dstStation?.name || ""} ${dstStation?.display_name || ""}`.toLowerCase().match(/\w+/g) || []),
+  ]);
+
+  // 1. Score catalog destination match (exact/word-boundary/distinctive overlap)
+  let matchedDest = null;
+  let destScore = 0;
+  if (qNorm && dstStation?.destinations?.length) {
+    const qDistinct = (qNorm.match(/\w+/g) || []).filter((tok) => tok.length >= 2 && !stTokens.has(tok));
+    for (const d of dstStation.destinations) {
+      const terms = [d.name, ...(d.aliases || [])].filter(Boolean).map((t) => t.toLowerCase());
+      for (const term of terms) {
+        let s = 0;
+        if (term === qNorm) s = 1000 + term.length;
+        else if (qNorm.includes(term) && term.length >= 3) s = 500 + term.length;
+        else if (qNorm.length >= 3 && term.includes(qNorm)) s = 300 + qNorm.length;
+        else {
+          const tDistinct = new Set((term.match(/\w+/g) || []).filter((tok) => tok.length >= 2 && !stTokens.has(tok)));
+          const hits = qDistinct.filter((tok) => tDistinct.has(tok)).length;
+          if (hits > 0 && tDistinct.size > 0) s = 100 * (hits / tDistinct.size) + hits;
+        }
+        if (s > destScore) {
+          destScore = s;
+          matchedDest = d;
+        }
+      }
+    }
+  }
+
+  let bestExitObj = matchedDest
+    ? openExits.find((ex) => ex.id === String(matchedDest.best_exit)) || null
+    : null;
+  let isBestExit = Boolean(bestExitObj);
+
+  // 2. Score open exit keyword match — prefer strictly more specific exit landmark over shorter dest match
+  let kwBestExit = null;
+  let kwBestScore = 0;
+  if (qNorm) {
+    const qTokens = (qNorm.match(/\w+/g) || []).filter((tok) => tok.length >= 2 && !stTokens.has(tok));
+    if (qTokens.length > 0) {
+      for (const ex of openExits) {
+        const cleanName = String(ex.name || "").replace(/^\s*(?:gate|exit)\s*\w+\s*[-:–]?\s*/i, "").toLowerCase();
+        const segs = cleanName.split(/[/,|]/).map((s) => s.trim()).filter(Boolean);
+        let s = 0;
+        for (const seg of segs) {
+          if (seg === qNorm) s = Math.max(s, 1000 + seg.length);
+          else if (qNorm.includes(seg) && seg.length >= 3) s = Math.max(s, 500 + seg.length);
+          else if (qNorm.length >= 3 && seg.includes(qNorm)) s = Math.max(s, 400 + qNorm.length);
+          else {
+            const exTokens = new Set((seg.match(/\w+/g) || []).filter((tok) => tok.length >= 2 && !stTokens.has(tok)));
+            const hits = qTokens.filter((tok) => exTokens.has(tok)).length;
+            if (hits > 0 && exTokens.size > 0) s = Math.max(s, 100 * (hits / exTokens.size) + hits * 10);
+          }
+        }
+        if (s > kwBestScore) {
+          kwBestScore = s;
+          kwBestExit = ex;
+        }
+      }
+    }
+  }
+
+  if (kwBestExit && (!bestExitObj || kwBestScore > destScore)) {
+    bestExitObj = kwBestExit;
+    isBestExit = true;
+  }
+
+  // 3. Nearest open exit by coordinates if both mapPlace and exits have lat/lng
+  if (!bestExitObj && mapPlace?.lat != null && mapPlace?.lng != null) {
+    let minD = Infinity;
+    for (const ex of openExits) {
+      const exLat = ex.coords?.lat ?? ex.lat;
+      const exLng = ex.coords?.lng ?? ex.lng;
+      if (typeof exLat !== "number" || typeof exLng !== "number") continue;
+      const dLat = ((mapPlace.lat - exLat) * Math.PI) / 180;
+      const dLng = ((mapPlace.lng - exLng) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos((exLat * Math.PI) / 180) *
+          Math.cos((mapPlace.lat * Math.PI) / 180) *
+          Math.sin(dLng / 2) ** 2;
+      const dist = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+      if (dist < minD) {
+        minD = dist;
+        bestExitObj = ex;
+      }
+    }
+    if (bestExitObj) isBestExit = true;
+  }
+
+  const chosenExit = bestExitObj || openExits[0] || allExits[0];
+  if (!matchedDest && !bestExitObj) {
+    isBestExit = chosenExit.id === allExits[0].id;
+  }
   const walkMin = chosenExit.walk_min?.[inferredPlatform.id] ?? 3;
   const crowdLevel = dstStation?.crowd?.[chosenExit.id]?.[timeBand] || "low";
   const crowdDelay = crowdLevel === "high" ? 4 : crowdLevel === "medium" ? 2 : 0;
@@ -101,17 +205,20 @@ function buildClientFallbackRoute({
   const rawOptions = (dstStation?.transport || []).filter(
     (tr) => tr.exit === chosenExit.id && (!autoUnavailable || !tr.mode.includes("auto"))
   );
+  const estDistKm = matchedDest?.distance_km ?? null;
   const options = (
     rawOptions.length
       ? rawOptions
       : [
           ...(autoUnavailable
             ? []
-            : [{ mode: "auto_rickshaw", cost_inr: 30, time_min: 5, wait_min: 2, availability: "high" }]),
-          { mode: "walk", cost_inr: 0, time_min: 8, wait_min: 0, availability: "high" },
+            : [{ mode: "auto_rickshaw", cost_inr: 30, time_min: 4, wait_min: 3, availability: "high" }]),
+          { mode: "walk", cost_inr: 0, time_min: 12, wait_min: 0, availability: "high" },
         ]
   ).map((o, idx) => ({
     ...o,
+    wait_min: o.mode === "walk" ? 0 : o.wait_min,
+    time_min: estDistKm > 0 ? estimateLastMileMinutes(o.mode, estDistKm) : o.time_min,
     score: Math.max(55, 92 - idx * 8),
   }));
 
@@ -200,6 +307,8 @@ export default function App() {
   const [closedExitId, setClosedExitId] = useState("");
 
   const [result, setResult] = useState(null);
+  const [selectedMode, setSelectedMode] = useState(null);
+  const [lastMileKm, setLastMileKm] = useState(null);
   const [loadingRecommend, setLoadingRecommend] = useState(false);
   const [recommendError, setRecommendError] = useState("");
 
@@ -327,8 +436,10 @@ export default function App() {
             closed_exits: nextClosedExitId ? [nextClosedExitId] : [],
           },
           mapPlace: resolvedMapPlace || { name: effectiveQuery, lat: null, lng: null },
+          lastMileKm,
         });
         setResult(data);
+        setSelectedMode(data?.top_pick?.mode || null);
         if (data?.station?.id && data.station.id !== nextDestStation) {
           const matched = flatMetroStations.find((s) => s.backendId === data.station.id);
           if (matched) setDestUid(matched.uid);
@@ -345,6 +456,7 @@ export default function App() {
           mapPlace: nextMapPlace,
         });
         setResult(localRoute);
+        setSelectedMode(localRoute?.top_pick?.mode || null);
         setRecommendError("");
       } finally {
         setLoadingRecommend(false);
@@ -366,6 +478,7 @@ export default function App() {
       destinationStation,
       t.errorEmptyQuery,
       t.errorIdentifyGeneric,
+      lastMileKm,
     ]
   );
 
@@ -1140,6 +1253,12 @@ export default function App() {
                     sourceStation={sourceStation}
                     destinationStation={destinationStation}
                     selectedPlace={selectedMapPlace}
+                    selectedMode={
+                      selectedMode ||
+                      result?.top_pick?.mode ||
+                      (autoUnavailable ? "feeder_bus" : "auto_rickshaw")
+                    }
+                    onLastMileDistanceChange={setLastMileKm}
                     onSelectPlace={handleMapSelectPlace}
                     t={t}
                   />
@@ -1162,7 +1281,13 @@ export default function App() {
               <ResultSkeleton />
             ) : result ? (
               <Suspense fallback={<ResultSkeleton />}>
-                <ResultCards result={result} t={t} language={language} />
+                <ResultCards
+                  result={result}
+                  t={t}
+                  language={language}
+                  selectedMode={selectedMode}
+                  onSelectMode={setSelectedMode}
+                />
               </Suspense>
             ) : (
               !recommendError && (

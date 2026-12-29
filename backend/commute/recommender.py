@@ -1,6 +1,7 @@
 """Plain-Python last-mile recommendation engine driven solely by transit.json."""
 
 from difflib import SequenceMatcher
+import math
 import re
 from typing import Any
 
@@ -23,6 +24,41 @@ CROWD_SCORE = {
     "medium": 0.6,
     "high": 0.3,
 }
+
+MODE_SPEED_KMH = {
+    "auto_rickshaw": 20.0,  # ~3 min/km urban city traffic
+    "feeder_bus": 12.0,     # ~5 min/km including stops
+    "walk": 4.8,            # ~12.5 min/km brisk city walk
+}
+
+MODE_BOARDING_MIN = {
+    "auto_rickshaw": 1,
+    "feeder_bus": 1,
+    "walk": 0,
+}
+
+
+def _estimate_mode_time_min(mode: str, distance_km: float) -> int:
+    """Compute realistic last-mile travel minutes for a specific mode and distance."""
+    speed = MODE_SPEED_KMH.get(mode, 15.0)
+    boarding = MODE_BOARDING_MIN.get(mode, 0)
+    raw = (distance_km / speed) * 60.0 + boarding
+    rounded = int(math.floor(raw + 0.5))
+    if mode == "walk":
+        return max(1, rounded)
+    return max(2, rounded)
+
+
+def _parse_positive_km(value: Any) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        km = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(km) or km <= 0 or km > 25.0:
+        return None
+    return km
 
 MODE_LABELS = {
     "en": {
@@ -156,7 +192,69 @@ def _find_station(stations: list[dict], station_ref: str | None) -> dict | None:
     return None
 
 
-def _score_term_match(query_norm: str, query_tokens: set[str], term: str) -> tuple[float, str]:
+GENERIC_PLACE_TOKENS = {
+    "road",
+    "rd",
+    "street",
+    "st",
+    "chowk",
+    "square",
+    "circle",
+    "park",
+    "mall",
+    "gate",
+    "exit",
+    "side",
+    "station",
+    "stand",
+    "stop",
+    "depot",
+    "terminal",
+    "hub",
+    "bhavan",
+    "building",
+    "office",
+    "center",
+    "centre",
+    "plaza",
+    "tower",
+    "market",
+    "bazaar",
+    "nagar",
+    "colony",
+    "wadi",
+    "phata",
+    "bridge",
+    "flyover",
+    "highway",
+    "hwy",
+    "link",
+    "main",
+    "new",
+    "old",
+    "north",
+    "south",
+    "east",
+    "west",
+    "local",
+    "near",
+    "city",
+    "bus",
+    "auto",
+    "metro",
+    "pune",
+    "fob",
+    "foot",
+    "over",
+}
+
+
+def _score_term_match(
+    query_norm: str,
+    query_tokens: set[str],
+    term: str,
+    ignored_overlap_tokens: set[str] | None = None,
+) -> tuple[float, str]:
     term_norm = _normalize(term)
     if not term_norm:
         return 0.0, ""
@@ -164,29 +262,32 @@ def _score_term_match(query_norm: str, query_tokens: set[str], term: str) -> tup
         return 1000.0 + len(term_norm), term_norm
     if re.search(rf"(?<!\w){re.escape(term_norm)}(?!\w)", query_norm):
         return 500.0 + len(term_norm), term_norm
-    if term_norm in query_norm:
+    if len(term_norm) >= 4 and term_norm in query_norm:
         return 300.0 + len(term_norm), term_norm
-    if len(query_norm) >= 2 and query_norm in term_norm:
+    if len(query_norm) >= 3 and query_norm in term_norm:
         return 200.0 + len(query_norm), term_norm
 
     term_tokens = _tokenize(term_norm)
-    if query_tokens and term_tokens:
-        overlap = len(query_tokens & term_tokens)
+    ignored = GENERIC_PLACE_TOKENS | (ignored_overlap_tokens or set())
+    distinctive_query_tokens = query_tokens - ignored
+    distinctive_term_tokens = term_tokens - ignored
+    if distinctive_query_tokens and distinctive_term_tokens:
+        overlap = len(distinctive_query_tokens & distinctive_term_tokens)
         if overlap > 0:
-            ratio = overlap / len(term_tokens)
+            ratio = overlap / len(distinctive_term_tokens)
             return 100.0 * ratio + overlap, term_norm
 
     seq_ratio = SequenceMatcher(None, query_norm, term_norm).ratio()
-    if seq_ratio >= 0.65:
+    if seq_ratio >= 0.72:
         return 80.0 * seq_ratio, term_norm
     return 0.0, ""
 
 
-def _match_destination(
+def _match_destination_with_score(
     stations: list[dict],
     query: str,
     station_obj: dict | None,
-) -> tuple[dict, dict, str]:
+) -> tuple[float, dict, dict, str]:
     query_norm = _normalize(query)
     if not query_norm:
         raise ValueError("Query must not be empty.")
@@ -196,11 +297,17 @@ def _match_destination(
     best: tuple[float, dict, dict, str] | None = None
 
     for st in candidates:
+        st_tokens = _tokenize(st.get("name", "")) | _tokenize(st.get("display_name", ""))
         st_bonus = 20.0 if _normalize(st.get("name", "")) in query_norm else 0.0
         for dest in st.get("destinations", []):
             terms = [dest.get("name", ""), *dest.get("aliases", [])]
             for term in terms:
-                score, matched_term = _score_term_match(query_norm, query_tokens, term)
+                score, matched_term = _score_term_match(
+                    query_norm,
+                    query_tokens,
+                    term,
+                    ignored_overlap_tokens=st_tokens,
+                )
                 if score > 0:
                     total = score + st_bonus
                     if best is None or total > best[0]:
@@ -208,7 +315,16 @@ def _match_destination(
 
     if best is None:
         raise LookupError("No matching destination found for the given query.")
-    return best[1], best[2], best[3]
+    return best
+
+
+def _match_destination(
+    stations: list[dict],
+    query: str,
+    station_obj: dict | None,
+) -> tuple[dict, dict, str]:
+    _, st, dest, matched_term = _match_destination_with_score(stations, query, station_obj)
+    return st, dest, matched_term
 
 
 def _pick_platform(
@@ -289,14 +405,21 @@ def _ranked_options_for_exit(
     exit_id: str,
     time_band: str,
     auto_unavailable: bool,
+    distance_km: float | None = None,
 ) -> list[dict]:
     crowd_level = station.get("crowd", {}).get(exit_id, {}).get(time_band, "low")
     options = []
-    for opt in station.get("transport", []):
-        if opt.get("exit") != exit_id:
+    for raw_opt in station.get("transport", []):
+        if raw_opt.get("exit") != exit_id:
             continue
-        if auto_unavailable and _is_auto_mode(opt.get("mode", "")):
+        mode = raw_opt.get("mode", "")
+        if auto_unavailable and _is_auto_mode(mode):
             continue
+        opt = dict(raw_opt)
+        if mode == "walk":
+            opt["wait_min"] = 0
+        if distance_km is not None and distance_km > 0:
+            opt["time_min"] = _estimate_mode_time_min(mode, distance_km)
         options.append(_score_option(opt, crowd_level))
 
     options.sort(
@@ -309,6 +432,156 @@ def _ranked_options_for_exit(
     return options
 
 
+def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    """Compute great-circle distance in kilometers between two WGS84 coordinates."""
+    r_km = 6371.0
+    d_lat = math.radians(lat2 - lat1)
+    d_lng = math.radians(lng2 - lng1)
+    a = (
+        math.sin(d_lat / 2.0) ** 2
+        + math.cos(math.radians(lat1))
+        * math.cos(math.radians(lat2))
+        * math.sin(d_lng / 2.0) ** 2
+    )
+    return r_km * 2.0 * math.atan2(math.sqrt(a), math.sqrt(max(0.0, 1.0 - a)))
+
+
+def _extract_coords(obj: dict[str, Any] | None) -> tuple[float, float] | None:
+    """Extract validated (lat, lng) floats from an object with coords or top-level lat/lng."""
+    if not isinstance(obj, dict):
+        return None
+    source = obj.get("coords") if isinstance(obj.get("coords"), dict) else obj
+    lat = source.get("lat")
+    lng = source.get("lng")
+    if isinstance(lat, bool) or isinstance(lng, bool):
+        return None
+    try:
+        lat_f = float(lat)
+        lng_f = float(lng)
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(lat_f) and math.isfinite(lng_f)):
+        return None
+    if not (-90.0 <= lat_f <= 90.0 and -180.0 <= lng_f <= 180.0):
+        return None
+    return lat_f, lng_f
+
+
+def _select_nearest_exit_by_coords(
+    open_exits: list[dict],
+    target_coords: tuple[float, float] | None,
+) -> tuple[dict, float] | None:
+    """Pick the physically closest open exit using Haversine distance when coordinates exist."""
+    if not target_coords or not open_exits:
+        return None
+    t_lat, t_lng = target_coords
+    best: tuple[float, dict] | None = None
+    for ex in open_exits:
+        ex_coords = _extract_coords(ex)
+        if ex_coords is None:
+            continue
+        dist_km = _haversine_km(ex_coords[0], ex_coords[1], t_lat, t_lng)
+        if best is None or dist_km < best[0]:
+            best = (dist_km, ex)
+    if best is None:
+        return None
+    return best[1], best[0]
+
+
+EXIT_GENERIC_TOKENS = {
+    "gate",
+    "exit",
+    "side",
+    "road",
+    "rd",
+    "near",
+    "to",
+    "the",
+    "of",
+    "and",
+    "at",
+    "in",
+    "from",
+    "pune",
+    "metro",
+    "no",
+    "number",
+    "north",
+    "south",
+    "east",
+    "west",
+}
+
+
+def _score_exit_by_keywords(
+    station: dict,
+    open_exits: list[dict],
+    query: str,
+) -> tuple[float, dict] | None:
+    """Score open exit names/landmarks against query, ignoring generic & station-name tokens."""
+    query_norm = _normalize(query)
+    if not query_norm or not open_exits:
+        return None
+
+    station_tokens = _tokenize(station.get("name", "")) | _tokenize(
+        station.get("display_name", "")
+    )
+    ignored = EXIT_GENERIC_TOKENS | station_tokens
+    query_tokens = _tokenize(query_norm)
+    query_distinctive = query_tokens - ignored
+    if not query_distinctive:
+        return None
+
+    best: tuple[float, dict] | None = None
+    for ex in open_exits:
+        raw_name = ex.get("name", "")
+        # Strip leading "Gate 1 -" style prefix before splitting landmark segments
+        stripped = re.sub(r"^\s*(?:gate|exit)\s*\w+\s*[-:–]?\s*", "", raw_name, flags=re.I)
+        segments = [seg.strip() for seg in re.split(r"[/,|]", stripped) if seg.strip()]
+        aliases = [str(a).strip() for a in (ex.get("aliases") or []) if str(a).strip()]
+        landmarks = [str(l).strip() for l in (ex.get("landmarks") or []) if str(l).strip()]
+        terms = [*segments, *aliases, *landmarks]
+
+        score = 0.0
+        for term in terms:
+            term_norm = _normalize(term)
+            if not term_norm:
+                continue
+            term_tokens = _tokenize(term_norm)
+            term_distinctive = term_tokens - ignored
+            if not term_distinctive:
+                continue
+            meaningful_overlap = (query_distinctive & term_distinctive) - {"station"}
+            if not meaningful_overlap:
+                continue
+            if query_norm == term_norm:
+                score = max(score, 1000.0 + len(term_norm))
+            elif re.search(rf"(?<!\w){re.escape(term_norm)}(?!\w)", query_norm):
+                score = max(score, 500.0 + len(term_norm))
+            elif len(query_norm) >= 3 and re.search(
+                rf"(?<!\w){re.escape(query_norm)}(?!\w)", term_norm
+            ):
+                score = max(score, 400.0 + len(query_norm))
+            else:
+                overlap_all = len(query_distinctive & term_distinctive)
+                ratio = overlap_all / len(term_distinctive)
+                score = max(score, 100.0 * ratio + overlap_all * 10.0)
+
+        if score > 0 and (best is None or score > best[0]):
+            best = (score, ex)
+
+    return best
+
+
+def _match_exit_by_keywords(
+    station: dict,
+    open_exits: list[dict],
+    query: str,
+) -> dict | None:
+    hit = _score_exit_by_keywords(station, open_exits, query)
+    return hit[1] if hit is not None else None
+
+
 def _select_best_open_exit(
     station: dict,
     open_exits: list[dict],
@@ -316,10 +589,17 @@ def _select_best_open_exit(
     time_band: str,
     auto_unavailable: bool,
     prefer_motorized: bool = False,
+    distance_km: float | None = None,
 ) -> tuple[dict, list[dict]]:
     best_choice: tuple[tuple, dict, list[dict]] | None = None
     for ex in open_exits:
-        opts = _ranked_options_for_exit(station, ex["id"], time_band, auto_unavailable)
+        opts = _ranked_options_for_exit(
+            station,
+            ex["id"],
+            time_band,
+            auto_unavailable,
+            distance_km=distance_km,
+        )
         walk_from_platform = ex.get("walk_min", {}).get(platform_id, 999)
         top_score = opts[0]["score"] if opts else -1.0
         has_motorized = any(o["mode"] != "walk" for o in opts)
@@ -504,6 +784,8 @@ def build_recommendation(data: dict[str, Any], payload: dict[str, Any]) -> dict[
     if station_obj is None and extracted and extracted.get("station"):
         station_obj = _find_station(stations, extracted["station"])
 
+    is_map_pin_fallback = False
+    dest_match_score = 0.0
     gemini_match = (
         _find_destination_by_name(stations, extracted.get("destination"), station_obj)
         if extracted
@@ -511,26 +793,22 @@ def build_recommendation(data: dict[str, Any], payload: dict[str, Any]) -> dict[
     )
     if gemini_match is not None:
         station_obj, destination, matched_term = gemini_match
+        dest_match_score = 1000.0
     else:
         try:
-            station_obj, destination, matched_term = _match_destination(stations, query, station_obj)
+            dest_match_score, station_obj, destination, matched_term = (
+                _match_destination_with_score(stations, query, station_obj)
+            )
         except LookupError:
             if map_place is not None and station_obj is not None:
-                exits_for_station = station_obj.get("exits", [])
-                if not exits_for_station:
+                if not station_obj.get("exits", []):
                     raise
-                best_default_exit, _ = _select_best_open_exit(
-                    station_obj,
-                    exits_for_station,
-                    station_obj.get("platforms", [{}])[0].get("id", ""),
-                    time_band,
-                    auto_unavailable=False,
-                )
+                is_map_pin_fallback = True
                 destination = {
                     "id": "map_pin",
                     "name": map_place.get("name") or query.strip(),
                     "aliases": [],
-                    "best_exit": best_default_exit["id"],
+                    "best_exit": "",
                     "distance_km": None,
                     "coords": {
                         "lat": map_place.get("lat"),
@@ -598,24 +876,102 @@ def build_recommendation(data: dict[str, Any], payload: dict[str, Any]) -> dict[
     if not open_exits:
         raise ValueError(f"All exits at {station_obj.get('name')} are currently closed.")
 
-    best_exit_id = str(destination.get("best_exit", "")).strip().upper()
-    best_exit_obj = next(
-        (ex for ex in all_exits if str(ex.get("id", "")).strip().upper() == best_exit_id),
-        None,
-    )
-    best_exit_closed = best_exit_obj is None or best_exit_id in closed_exits_set
+    target_coords = _extract_coords(map_place) or _extract_coords(destination)
+    payload_km = _parse_positive_km(payload.get("last_mile_km"))
+    dest_km = _parse_positive_km(destination.get("distance_km"))
+    effective_distance_km = dest_km if dest_km is not None else payload_km
 
-    if not best_exit_closed and best_exit_obj is not None:
-        selected_exit = best_exit_obj
-        options = _ranked_options_for_exit(station_obj, selected_exit["id"], time_band, auto_unavailable)
-    else:
-        selected_exit, options = _select_best_open_exit(
+    if is_map_pin_fallback:
+        nearest = _select_nearest_exit_by_coords(open_exits, target_coords)
+        if nearest is not None:
+            selected_exit, nearest_km = nearest
+            destination["distance_km"] = round(nearest_km, 2)
+            effective_distance_km = nearest_km
+        else:
+            if payload_km is not None and destination.get("distance_km") is None:
+                destination["distance_km"] = round(payload_km, 2)
+            kw_exit = _match_exit_by_keywords(station_obj, open_exits, query)
+            if kw_exit is not None:
+                selected_exit = kw_exit
+            else:
+                selected_exit, _ = _select_best_open_exit(
+                    station_obj,
+                    open_exits,
+                    platform_id,
+                    time_band,
+                    auto_unavailable=auto_unavailable,
+                    distance_km=effective_distance_km,
+                )
+        destination["best_exit"] = selected_exit["id"]
+        best_exit_id = str(selected_exit["id"]).strip().upper()
+        best_exit_closed = False
+        options = _ranked_options_for_exit(
             station_obj,
-            open_exits,
-            platform_id,
+            selected_exit["id"],
             time_band,
             auto_unavailable,
+            distance_km=effective_distance_km,
         )
+    else:
+        best_exit_id = str(destination.get("best_exit", "")).strip().upper()
+        best_exit_obj = next(
+            (ex for ex in all_exits if str(ex.get("id", "")).strip().upper() == best_exit_id),
+            None,
+        )
+        # Prefer a strictly more specific open exit landmark match over a weak/shorter destination match
+        # (e.g. "JM Road South" -> Gate 3 instead of generic "JM Road" -> Gate 2).
+        exit_kw_hit = (
+            _score_exit_by_keywords(station_obj, open_exits, query)
+            if gemini_match is None
+            else None
+        )
+        if (
+            exit_kw_hit is not None
+            and str(exit_kw_hit[1].get("id", "")).strip().upper() != best_exit_id
+            and exit_kw_hit[0] > dest_match_score
+        ):
+            selected_exit = exit_kw_hit[1]
+            best_exit_id = str(selected_exit["id"]).strip().upper()
+            best_exit_closed = False
+            options = _ranked_options_for_exit(
+                station_obj,
+                selected_exit["id"],
+                time_band,
+                auto_unavailable,
+                distance_km=effective_distance_km,
+            )
+        else:
+            best_exit_closed = best_exit_obj is None or best_exit_id in closed_exits_set
+
+            if not best_exit_closed and best_exit_obj is not None:
+                selected_exit = best_exit_obj
+                options = _ranked_options_for_exit(
+                    station_obj,
+                    selected_exit["id"],
+                    time_band,
+                    auto_unavailable,
+                    distance_km=effective_distance_km,
+                )
+            else:
+                nearest = _select_nearest_exit_by_coords(open_exits, target_coords)
+                if nearest is not None:
+                    selected_exit, _ = nearest
+                    options = _ranked_options_for_exit(
+                        station_obj,
+                        selected_exit["id"],
+                        time_band,
+                        auto_unavailable,
+                        distance_km=effective_distance_km,
+                    )
+                else:
+                    selected_exit, options = _select_best_open_exit(
+                        station_obj,
+                        open_exits,
+                        platform_id,
+                        time_band,
+                        auto_unavailable,
+                        distance_km=effective_distance_km,
+                    )
 
     selected_exit_id = selected_exit["id"]
     exit_walk_min = selected_exit.get("walk_min", {}).get(platform_id, 0)
@@ -659,6 +1015,7 @@ def build_recommendation(data: dict[str, Any], payload: dict[str, Any]) -> dict[
                     time_band,
                     auto_unavailable=True,
                     prefer_motorized=True,
+                    distance_km=effective_distance_km,
                 )
                 if cand_opts:
                     alt_exit, alt_transport = cand_exit, cand_opts[0]

@@ -36,6 +36,7 @@ export async function fetchRecommendation({
   timeBand,
   disruptions,
   mapPlace,
+  lastMileKm,
 }) {
   const destRef = destinationStation || station;
   const response = await fetch(`${getApiBaseUrl()}/api/recommend`, {
@@ -53,6 +54,8 @@ export async function fetchRecommendation({
       time_band: timeBand,
       disruptions,
       map_place: mapPlace || undefined,
+      last_mile_km:
+        typeof lastMileKm === "number" && lastMileKm > 0 ? lastMileKm : undefined,
     }),
   });
   const data = await response.json().catch(() => null);

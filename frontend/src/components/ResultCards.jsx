@@ -45,7 +45,7 @@ function ModeIcon({ mode, className = "w-5 h-5" }) {
   return <CarFront className={className} />;
 }
 
-export function ResultCards({ result, t, language = "en" }) {
+export function ResultCards({ result, t, language = "en", selectedMode, onSelectMode }) {
   const [speaking, setSpeaking] = useState(false);
 
   useEffect(() => {
@@ -90,8 +90,32 @@ export function ResultCards({ result, t, language = "en" }) {
   };
 
   const crowdStyle = CROWD_STYLES[crowdAdvisory?.level] || CROWD_STYLES.low;
-  const totalBuffer = buffer?.transfer_buffer_min || 0;
-  const breakdown = buffer?.breakdown || {};
+  const activeOption =
+    (selectedMode && options.find((o) => o.mode === selectedMode)) ||
+    topPick ||
+    options[0] ||
+    null;
+  const activeMode = activeOption?.mode || null;
+  const baseBreakdown = buffer?.breakdown || {};
+  const breakdown = activeOption
+    ? {
+        exit_walk_min: baseBreakdown.exit_walk_min ?? exit?.walk_min ?? 0,
+        crowd_delay_min: baseBreakdown.crowd_delay_min ?? crowdAdvisory?.delay_min ?? 0,
+        transport_wait_min: activeOption.mode === "walk" ? 0 : activeOption.wait_min ?? 0,
+        transfer_time_min: activeOption.time_min ?? 0,
+      }
+    : baseBreakdown;
+  const totalBuffer =
+    (breakdown.exit_walk_min || 0) +
+    (breakdown.crowd_delay_min || 0) +
+    (breakdown.transport_wait_min || 0) +
+    (breakdown.transfer_time_min || 0);
+  const breakdownLabel = (key) => {
+    if (key === "transfer_time_min" && activeMode === "walk") {
+      return formatModeName("walk", t);
+    }
+    return t.breakdown[key];
+  };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -273,7 +297,7 @@ export function ResultCards({ result, t, language = "en" }) {
                 key={item.key}
                 style={{ width: `${pct}%` }}
                 className={`${item.color} h-full transition-all duration-300`}
-                title={`${t.breakdown[item.key]}: ${val} ${t.minutesShort}`}
+                title={`${breakdownLabel(item.key)}: ${val} ${t.minutesShort}`}
               />
             );
           })}
@@ -289,7 +313,7 @@ export function ResultCards({ result, t, language = "en" }) {
               >
                 <span className="flex items-center gap-2 text-slate-600 min-w-0">
                   <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${item.dot}`} />
-                  <span className="break-words">{t.breakdown[item.key]}</span>
+                  <span className="break-words">{breakdownLabel(item.key)}</span>
                 </span>
                 <span className="font-bold text-slate-900 shrink-0">
                   {val} {t.minutesShort}
@@ -317,21 +341,27 @@ export function ResultCards({ result, t, language = "en" }) {
           <div className="space-y-2.5">
             {options.map((opt, idx) => {
               const isTop = topPick && opt.mode === topPick.mode && idx === 0;
-              const totalOptTime = opt.time_min + opt.wait_min;
+              const isSelected = activeOption && opt.mode === activeOption.mode;
+              const isWalk = opt.mode === "walk";
+              const waitMin = isWalk ? 0 : opt.wait_min;
+              const totalOptTime = opt.time_min + waitMin;
               return (
-                <div
+                <button
+                  type="button"
                   key={`${opt.mode}-${idx}`}
-                  className={`rounded-xl p-3 border transition-colors ${
-                    isTop
+                  onClick={() => onSelectMode?.(opt.mode)}
+                  aria-pressed={isSelected}
+                  className={`w-full text-left rounded-xl p-3 border transition-colors cursor-pointer ${
+                    isSelected
                       ? "bg-teal-50/80 border-teal-500 ring-1 ring-teal-500/30"
-                      : "bg-slate-50/60 border-slate-200"
+                      : "bg-slate-50/60 border-slate-200 hover:border-teal-300"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div
                         className={`p-2 rounded-xl shrink-0 ${
-                          isTop
+                          isSelected
                             ? "bg-teal-600 text-white"
                             : "bg-white text-slate-700 border border-slate-200"
                         }`}
@@ -351,8 +381,9 @@ export function ResultCards({ result, t, language = "en" }) {
                           )}
                         </div>
                         <p className="text-xs text-slate-600 mt-0.5">
-                          {opt.time_min} {t.minutesShort} {t.rideLabel} + {opt.wait_min}{" "}
-                          {t.minutesShort} {t.waitLabel}
+                          {isWalk
+                            ? `${opt.time_min} ${t.minutesShort} ${formatModeName("walk", t).toLowerCase()}`
+                            : `${opt.time_min} ${t.minutesShort} ${t.rideLabel} + ${waitMin} ${t.minutesShort} ${t.waitLabel}`}
                         </p>
                       </div>
                     </div>
@@ -378,7 +409,7 @@ export function ResultCards({ result, t, language = "en" }) {
                       {t.scoreLabel}: {opt.score}
                     </span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>

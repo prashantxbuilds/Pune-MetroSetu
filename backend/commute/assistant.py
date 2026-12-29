@@ -363,6 +363,42 @@ def _fallback_doubt_answer(
     )
 
 
+def _is_station_info_question(msg_norm: str) -> bool:
+    """Detect station-level Q&A questions so destination aliases equal to station names don't hijack them."""
+    return any(
+        k in msg_norm
+        for k in (
+            "has a lift",
+            "have a lift",
+            "lift",
+            "elevator",
+            "wheelchair",
+            "how many exit",
+            "how many gate",
+            "kitne exit",
+            "kitne gate",
+            "kiti exit",
+            "which exit",
+            "which gate",
+            "how many station",
+            "kitne station",
+            "crowd",
+            "busy",
+            "rush",
+            "interchange",
+            "change line",
+            "which platform",
+            "platforms at",
+            "लिफ्ट",
+            "कितने एग्जिट",
+            "किती एक्झिट",
+            "भीड़",
+            "गर्दी",
+            "इंटरचेंज",
+        )
+    )
+
+
 def resolve_assistant_doubt(data: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any]:
     """Resolve any user commute doubt (and attach route recommendation if applicable)."""
     stations = data.get("stations", [])
@@ -395,20 +431,21 @@ def resolve_assistant_doubt(data: dict[str, Any], payload: dict[str, Any]) -> di
     if mentioned_station is not None:
         station_obj = mentioned_station
 
-    # Try computing a route recommendation if the message maps to a destination
+    # Try computing a route recommendation only when message is not a general station-info question
     route_result = None
-    try:
-        route_payload = {
-            "query": message,
-            "language": lang,
-            "source_station": source_station_ref,
-            "destination_station": station_obj["id"] if station_obj else dest_station_ref,
-            "time_band": time_band,
-            "disruptions": payload.get("disruptions") or {},
-        }
-        route_result = build_recommendation(data, route_payload)
-    except (LookupError, ValueError):
-        route_result = None
+    if not _is_station_info_question(msg_norm):
+        try:
+            route_payload = {
+                "query": message,
+                "language": lang,
+                "source_station": source_station_ref,
+                "destination_station": station_obj["id"] if station_obj else dest_station_ref,
+                "time_band": time_band,
+                "disruptions": payload.get("disruptions") or {},
+            }
+            route_result = build_recommendation(data, route_payload)
+        except (LookupError, ValueError):
+            route_result = None
 
     active_route = payload.get("active_route") if isinstance(payload.get("active_route"), dict) else None
     if route_result is None and active_route is not None:
